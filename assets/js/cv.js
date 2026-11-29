@@ -151,7 +151,31 @@
       updated: DATA.profile.updated,
     };
     document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = counts[el.dataset.count] ?? ""));
+    // Sentences built from counts stay hidden in the static HTML until they can be filled.
+    document.querySelectorAll("[data-cv-counts]").forEach((el) => (el.hidden = false));
     document.querySelectorAll("[data-cv-summary]").forEach((el) => (el.textContent = DATA.profile.summary));
+    checkPortfolio();
+  }
+
+  /* Selected Research & Software (#research) is static HTML for readers and crawlers without
+   * JavaScript. cv.json records which entries belong to it ("portfolio": "<group>"); this check
+   * reports any drift between the two in the console instead of silently diverging. */
+  function checkPortfolio() {
+    const groups = document.querySelectorAll("[data-portfolio]");
+    if (!groups.length) return;
+    const byId = new Map(DATA.entries.map((e) => [e.id, e]));
+    const carded = new Set();
+    groups.forEach((g) => g.querySelectorAll("[data-cv-ref]").forEach((card) => {
+      const id = card.dataset.cvRef;
+      const e = byId.get(id);
+      carded.add(id);
+      if (!e) console.warn(`#research card "${id}" has no entry in cv.json`);
+      else if (e.portfolio !== g.dataset.portfolio)
+        console.warn(`#research card "${id}" sits in "${g.dataset.portfolio}" but cv.json says portfolio "${e.portfolio ?? "(none)"}"`);
+    }));
+    DATA.entries
+      .filter((e) => e.portfolio && !carded.has(e.id))
+      .forEach((e) => console.warn(`cv.json entry "${e.id}" has portfolio "${e.portfolio}" but no card in #research`));
   }
 
   /* ---------- Timeline view ----------

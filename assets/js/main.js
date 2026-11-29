@@ -129,16 +129,20 @@
   /**
    * Hero type effect
    */
+  // The element already holds a static role line (the no-JS fallback). Typed.js first erases that
+  // text after startDelay, then cycles data-typed-items. Skipped entirely for reduced motion.
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const typed = select('.typed')
-  if (typed) {
+  if (typed && !reduceMotion && window.Typed) {
     let typed_strings = typed.getAttribute('data-typed-items')
     typed_strings = typed_strings.split(',')
     new Typed('.typed', {
       strings: typed_strings,
       loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
+      startDelay: 3000,
+      typeSpeed: 70,
+      backSpeed: 35,
+      backDelay: 2600
     });
   }
 
@@ -247,6 +251,7 @@
    */
   window.addEventListener('load', () => {
     AOS.init({
+      disable: reduceMotion,
       duration: 1000,
       easing: 'ease-in-out',
       once: true,
