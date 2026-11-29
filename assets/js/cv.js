@@ -170,8 +170,8 @@
 
   const cellKey = (ty, tg) => `${ty}|${tg}`;
   const entryCols = (e) => (e.tags && e.tags.length ? e.tags : [NONE]);
-  const colLabel = (c) => (c === NONE ? "No topic" : DATA.tags[c].short || DATA.tags[c].label);
-  const colTitle = (c) => (c === NONE ? "Entries without a topic tag" : DATA.tags[c].label);
+  const colLabel = (c) => (c === NONE ? "General" : DATA.tags[c].short || DATA.tags[c].label);
+  const colTitle = (c) => (c === NONE ? "General medicine & otorhinolaryngology" : DATA.tags[c].label);
   const pool = () => DATA.entries.filter((e) => !featuredOnly || e.featured);
   const isShown = (e) => (!featuredOnly || e.featured) && entryCols(e).some((c) => sel.has(cellKey(e.type, c)));
 
