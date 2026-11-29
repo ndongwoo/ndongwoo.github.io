@@ -1,0 +1,9 @@
+# GitHub Pages (Jekyll) settings. The site is plain static HTML; this file only keeps
+# maintenance sources out of the published site.
+exclude:
+  - tools/
+  # Full upstream files, kept as sources for tools/trim_bootstrap.py and tools/subset_icons.py;
+  # the page loads the generated *.subset files instead.
+  - assets/vendor/bootstrap/css/bootstrap.min.css
+  - assets/vendor/bootstrap-icons/bootstrap-icons.css
+  - assets/vendor/bootstrap-icons/fonts/bootstrap-icons0107.woff2

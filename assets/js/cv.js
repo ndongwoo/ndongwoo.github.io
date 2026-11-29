@@ -299,7 +299,7 @@
         <label class="tl-switch"><input type="checkbox" data-act="featured"${featuredOnly ? " checked" : ""}> Highlights only</label>
       </div>
       <div class="tl-matrix-wrap"><table class="tl-matrix">
-        <thead><tr><th scope="col"><button type="button" class="tl-h tl-${allSt}" data-act="corner" title="Toggle everything">Type \\ Topic</button></th>${head}<th scope="col" class="tl-total-h">Shown</th></tr></thead>
+        <thead><tr><th scope="col"><button type="button" class="tl-h tl-${allSt}" data-act="corner" title="Toggle everything">Type × Topic</button></th>${head}<th scope="col" class="tl-total-h">Shown</th></tr></thead>
         <tbody>${body}</tbody>
         <tfoot><tr><th scope="row" class="tl-total-h">Shown</th>${foot}<td class="tl-total tl-grand"><b>${shown.length}</b>/${P.length}</td></tr></tfoot>
       </table></div>`;
@@ -344,7 +344,7 @@
       : `${e.org ? `<p class="tl-org"><em>${esc(e.org)}</em></p>` : ""}${e.start ? `<p class="ev-range">${esc(rangeText(e))}</p>` : ""}${bodyHtml(e)}${linksHtml(e)}`;
     const tags = (e.tags || []).map((g) => `<button type="button" class="tl-tag" data-act="tag-only" data-col="${esc(g)}">#${esc(DATA.tags[g]?.label || g)}</button>`).join("");
 
-    return `<li class="ev ev-${kind}">
+    return `<li class="ev ev-${kind} ev-type-${esc(e.type)}">
       <button type="button" class="ev-line" aria-expanded="false">
         <time>${esc(kind === "entry" ? fmtWhen(e) : fmtDate(ev.date)) || "—"}</time>
         <i class="bi ${esc(t.icon)} ev-icon" title="${esc(t.label)}"></i>
@@ -469,7 +469,6 @@
       if (document.getElementById("timeline")) initTimeline();
       document.addEventListener("click", onTopicLink);
       document.addEventListener("keydown", (ev) => { if (ev.key === "Enter") onTopicLink(ev); });
-      if (window.AOS) window.AOS.refresh();
       // Content above may have changed height; re-apply the hash scroll.
       if (location.hash && document.querySelector(location.hash)) {
         const target = document.querySelector(location.hash);
