@@ -35,7 +35,7 @@ h1{{margin:0 0 8px;font-size:72px;font-weight:700;line-height:1.05}}
 </style><div class="card">{svg}
 <h1>Dongwoo NAM</h1><p class="deg">MD, MS, PhD</p>
 <p class="role">Otologic Surgeon &amp; Physician-Scientist</p>
-<p class="fields">Otology &amp; Neurotology<span>·</span>Bayesian Modeling<span>·</span>Biostatistics</p>
+<p class="fields">Otology &amp; Neurotology<span>·</span>Biostatistics<span>·</span>Medical AI</p>
 <p class="affil">Clinical Professor, SMG-SNU Boramae Medical Center, Seoul</p>
 <p class="url">nam.md</p></div>"""
 

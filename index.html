@@ -5,19 +5,35 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <script>
-    /* Runs before first paint: marks JS as available and wires the mobile nav toggle, so the menu
-       works even if main.js fails to load. Content never depends on JavaScript. */
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
     (function (d) {
       var r = d.documentElement;
       r.className = r.className.replace("no-js", "js");
-      function nav(open) {
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
         var t = d.querySelector(".mobile-nav-toggle");
         d.body.classList.toggle("mobile-nav-active", open);
-        if (t) { t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open); t.setAttribute("aria-expanded", String(open)); }
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
       }
       window.siteNav = nav;
       d.addEventListener("click", function (e) {
-        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!d.body.classList.contains("mobile-nav-active"));
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
       });
     })(document);
   </script>
@@ -36,7 +52,7 @@
   <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dongwoo Nam, MD, MS, PhD. Otologic Surgeon and Physician-Scientist. Otology and Neurotology, Bayesian Modeling, Biostatistics.">
+  <meta property="og:image:alt" content="Dongwoo Nam, MD, MS, PhD. Otologic Surgeon and Physician-Scientist. Otology and Neurotology, Biostatistics, Medical AI.">
   <meta property="og:locale" content="en_US">
   <meta property="profile:first_name" content="Dongwoo">
   <meta property="profile:last_name" content="Nam">
@@ -95,15 +111,15 @@
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=1" rel="stylesheet">
   <link href="assets/css/style.css?v=3" rel="stylesheet">
   <link href="assets/css/cv.css?v=14" rel="stylesheet">
-  <link href="assets/css/site.css?v=9" rel="stylesheet">
+  <link href="assets/css/site.css?v=10" rel="stylesheet">
 
-  <script src="assets/js/main.js?v=3" defer></script>
-  <script src="assets/js/cv.js?v=15" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/cv.js?v=16" defer></script>
 </head>
 
 <body>
 
-  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation" aria-controls="header" aria-expanded="false"></button>
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
 
   <header id="header">
     <div class="d-flex flex-column">
@@ -235,7 +251,7 @@
       <h1>Dongwoo NAM</h1>
       <p class="hero-degrees">MD, MS, PhD</p>
       <p class="hero-role">Otologic Surgeon &amp; <span class="nw">Physician-Scientist</span></p>
-      <p class="hero-fields">Otology &amp; Neurotology <span aria-hidden="true">·</span> Bayesian Modeling <span aria-hidden="true">·</span> Biostatistics</p>
+      <p class="hero-fields">Otology &amp; Neurotology <span aria-hidden="true">·</span> Biostatistics <span aria-hidden="true">·</span> Medical AI</p>
       <p class="hero-affil">Clinical Professor, SMG-SNU Boramae Medical Center, Seoul</p>
       <p class="hero-cta">
         <a class="hero-btn hero-btn-primary scrollto" href="#research">Research &amp; Software</a>
@@ -290,7 +306,7 @@
             <!-- Static copy of profile.summary in data/cv.json (replaced from the JSON when JavaScript runs;
                  tools/check_site.py fails if the two differ). -->
             <p data-cv-summary>An otologic surgeon and physician-scientist with an MD from Seoul National University, a Master of Science in Statistics &amp; Data Science from Korea National Open University, and a PhD in Medicine (Otolaryngology) from Chungbuk National University. My clinical and research work spans otology, neurotology, vestibular medicine, clinical outcomes research, Bayesian clinical decision support, and computable clinical knowledge.</p>
-            <p data-cv-counts hidden>As of <span data-count="counts-as-of"></span>, I have authored or co-authored <span data-count="peer-reviewed"></span> peer-reviewed journal articles, including <span data-count="first-author"></span> first- or co-first-authored papers.</p>
+            <p data-cv-counts hidden>As of <span data-count="counts-as-of"></span>, my publication record comprises <span data-count="articles"></span> journal articles, <span data-count="first-author"></span> of them as first or co-first author<span data-count="letters"></span>.</p>
             <p class="about-pubs">Full publication record: <a href="#timeline">CV Timeline</a> below, or <a href="https://orcid.org/0000-0002-2350-6077" target="_blank" rel="noopener noreferrer">ORCID</a>, <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>, and <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" target="_blank" rel="noopener noreferrer">NCBI My Bibliography</a>.</p>
           </div>
         </div>
@@ -314,7 +330,7 @@
             <h3><i class="bi bi-diagram-3" aria-hidden="true"></i> Bayesian Clinical Decision Support</h3>
             <p>Probabilistic diagnostic reasoning for dizziness, with explicit uncertainty and the clinician kept in the loop.</p>
           </div>
-          <div class="rs-grid">
+          <div class="rs-grid" tabindex="0" role="region" aria-label="Bayesian Clinical Decision Support: 3 items">
             <article class="rs-item" data-cv-ref="edu-phd">
               <p class="rs-kind">Doctoral dissertation · PhD in Medicine, Chungbuk National University · 2026</p>
               <h4>Development and Stagewise Evaluation of a Hybrid Dual-Track Clinical Decision Support System for Dizziness: Bayesian Probabilistic Ranking with Parallel Bárány/ICVD Criteria Auditing (S1–S4)</h4>
@@ -339,7 +355,7 @@
             <h3><i class="bi bi-cpu" aria-hidden="true"></i> Medical AI &amp; Research Software</h3>
             <p>Open, versioned, and archived research software for computable clinical knowledge.</p>
           </div>
-          <div class="rs-grid">
+          <div class="rs-grid" tabindex="0" role="region" aria-label="Medical AI and Research Software: 2 items">
             <article class="rs-item" data-cv-ref="proj-clinkbe">
               <p class="rs-kind">Open-source research software · v0.3.0 · Apache-2.0</p>
               <h4>ClinKBE: Reproducible Bayesian Computable Knowledge for BPPV and Ménière Disease</h4>
@@ -368,7 +384,7 @@
             <h3><i class="bi bi-graph-up" aria-hidden="true"></i> Biostatistics &amp; Clinical Outcomes</h3>
             <p>Outcome studies in hearing and balance, informed by graduate training in statistics (MS in Statistics &amp; Data Science, Korea National Open University). Methods are as reported in each article's published abstract.</p>
           </div>
-          <div class="rs-grid">
+          <div class="rs-grid" tabindex="0" role="region" aria-label="Biostatistics and Clinical Outcomes: 5 items">
             <article class="rs-item" data-cv-ref="pub-2026-eh-bilateral-ci">
               <p class="rs-kind"><i>Ear and Hearing</i> · 2026 · co-first author</p>
               <h4>Age-Independent Bilateral Advantage in Quiet Speech Recognition: A Matched Longitudinal Analysis of Adult Cochlear Implant Users</h4>

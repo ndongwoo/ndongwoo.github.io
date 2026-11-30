@@ -49,4 +49,28 @@
     window.scrollTo({ top: target.offsetTop, behavior: reduceMotion ? "auto" : "smooth" });
     history.replaceState(null, "", link.hash);
   });
+
+  /* Research rows scroll sideways on phones: show which card is in view ("2 / 5"). The row
+     itself is a focusable region (arrow keys scroll it); the counter is visual only. */
+  document.querySelectorAll(".research .rs-grid").forEach((grid) => {
+    const cards = [...grid.querySelectorAll(".rs-item")];
+    if (cards.length < 2) return;
+    const pos = document.createElement("p");
+    pos.className = "rs-pos";
+    pos.setAttribute("aria-hidden", "true");
+    grid.after(pos);
+    const update = () => {
+      let i;
+      if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4) i = cards.length - 1;
+      else {
+        const left = grid.getBoundingClientRect().left;
+        i = cards.reduce((best, c, k) =>
+          Math.abs(c.getBoundingClientRect().left - left) < Math.abs(cards[best].getBoundingClientRect().left - left) ? k : best, 0);
+      }
+      pos.textContent = `${i + 1} / ${cards.length}`;
+    };
+    grid.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
 })();

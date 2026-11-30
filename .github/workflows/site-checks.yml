@@ -1,0 +1,57 @@
+# Consistency checks for the static site, plus a dry run of the GitHub Pages (Jekyll) build.
+# Nothing is deployed from here: Pages still publishes the main branch itself.
+name: Site checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r tools/requirements.txt
+      - name: cv.json is valid JSON
+        run: python -m json.tool data/cv.json > /dev/null
+      - name: HTML agrees with cv.json
+        run: python tools/check_site.py
+      - name: Bootstrap CSS subset matches the classes in use
+        run: python tools/trim_bootstrap.py --check
+      - name: Icon subset matches the icons in use
+        run: python tools/subset_icons.py --check
+
+  pages-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with the GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Published files are complete and maintenance files are excluded
+        run: |
+          set -e
+          for f in index.html CNAME data/cv.json assets/css/site.css assets/js/main.js assets/js/cv.js \
+                   assets/img/og-card.jpg assets/img/hero-bg.jpg \
+                   assets/vendor/bootstrap/css/bootstrap.subset.min.css \
+                   assets/vendor/bootstrap-icons/bootstrap-icons.subset.css \
+                   assets/vendor/bootstrap-icons/fonts/bootstrap-icons.subset.woff2; do
+            test -f "_site/$f" || { echo "missing from site: $f"; exit 1; }
+          done
+          for f in tools .github _config.yml assets/vendor/bootstrap/css/bootstrap.min.css \
+                   assets/vendor/bootstrap-icons/bootstrap-icons.css \
+                   assets/vendor/bootstrap-icons/fonts/bootstrap-icons0107.woff2; do
+            test ! -e "_site/$f" || { echo "should not be published: $f"; exit 1; }
+          done
+          cmp index.html _site/index.html   # served verbatim (no front matter, no Liquid)
+          cmp data/cv.json _site/data/cv.json
+          echo "Pages build OK"

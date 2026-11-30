@@ -10,6 +10,7 @@ Checks
   * DOIs and GitHub/Zenodo links on cards equal those recorded in cv.json;
   * the static About summary equals profile.summary, and the static "Last updated" date equals
     profile.updated;
+  * each research row's aria-label states its real number of cards;
   * the hero art still holds the 17-node / 16-edge ClinKBE BPPV topology.
 Standard library only; no build step.
 """
@@ -95,6 +96,13 @@ def main():
     for e in cv["entries"]:
         if e.get("portfolio") and e["id"] not in seen:
             problems.append(f'cv.json "{e["id"]}": portfolio "{e["portfolio"]}" but no card in #research')
+
+    groups = re.findall(r'data-portfolio="([^"]+)"(.*?)(?=data-portfolio="|</section>)', page, re.S)
+    for name, body in groups:
+        label = re.search(r'<div class="rs-grid"[^>]*aria-label="[^"]*: (\d+) items"', body)
+        n = body.count('<article class="rs-item"')
+        if not label or int(label.group(1)) != n:
+            problems.append(f'group "{name}": rs-grid aria-label must say "{n} items"')
 
     m = re.search(r"<p data-cv-summary>(.*?)</p>", page, re.S)
     if not m or norm(m.group(1)) != norm(cv["profile"]["summary"]):

@@ -6,7 +6,10 @@ Scans index.html, assets/js/*.js and data/cv.json for `bi-<name>` classes, then 
   assets/vendor/bootstrap-icons/fonts/bootstrap-icons.subset.woff2
 from the full upstream files (kept in the repo as the source). Re-run after adding an icon.
 
-Requires fontTools (pip install fonttools). WOFF2 needs Brotli: the `brotli` Python module is
+  python tools/subset_icons.py           regenerate the subset
+  python tools/subset_icons.py --check   exit 1 if the committed CSS/font miss or carry extra icons
+
+Requires fontTools (see tools/requirements.txt). WOFF2 needs Brotli: the `brotli` Python module is
 used when installed, otherwise Node.js's built-in zlib Brotli is called through a small shim.
 """
 import pathlib
@@ -40,7 +43,7 @@ OUT_FONT = VENDOR / "fonts/bootstrap-icons.subset.woff2"
 SOURCES = [ROOT / "index.html", ROOT / "data/cv.json", *sorted((ROOT / "assets/js").glob("*.js"))]
 
 
-def main():
+def used_icons():
     css = SRC_CSS.read_text(encoding="utf-8")
     glyphs = dict(re.findall(r'\.(bi-[a-z0-9-]+)::before \{ content: "\\([0-9a-f]+)"; \}', css))
     used = set()
@@ -49,6 +52,28 @@ def main():
     used &= glyphs.keys()
     if not used:
         raise SystemExit("no icons found")
+    return css, glyphs, used
+
+
+def check():
+    """CSS rules must equal the icons used; the committed font must contain each of their glyphs."""
+    _, glyphs, used = used_icons()
+    have = set(re.findall(r"\.(bi-[a-z0-9-]+)::before", OUT_CSS.read_text(encoding="utf-8")))
+    cmap = set(TTFont(OUT_FONT).getBestCmap())
+    problems = [f"{OUT_CSS.name}: missing rule for {c}" for c in sorted(used - have)]
+    problems += [f"{OUT_CSS.name}: rule for unused {c}" for c in sorted(have - used)]
+    problems += [f"{OUT_FONT.name}: no glyph for {c}" for c in sorted(used) if int(glyphs[c], 16) not in cmap]
+    for p in problems:
+        print(p)
+    print("icon subset is out of date: run python tools/subset_icons.py" if problems
+          else f"OK: icon subset matches the {len(used)} icons used in the site")
+    return 1 if problems else 0
+
+
+def main():
+    if "--check" in sys.argv:
+        return check()
+    css, glyphs, used = used_icons()
 
     font = TTFont(SRC_FONT)
     opts = subset.Options()
@@ -72,7 +97,8 @@ def main():
         f"{base}\n{rules}\n",
         encoding="utf-8", newline="\n")
     print(f"{len(used)} icons -> {OUT_FONT.name} ({OUT_FONT.stat().st_size} B), {OUT_CSS.name} ({OUT_CSS.stat().st_size} B)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

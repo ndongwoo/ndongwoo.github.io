@@ -142,13 +142,20 @@
       }
     });
 
-    // Auto-computed counts, e.g. <span data-count="peer-reviewed"></span>
-    const pubs = DATA.entries.filter((e) => e.type === "publication" && e.kind !== "letter");
+    // Auto-computed counts, e.g. <span data-count="articles"></span>. Everything is derived from
+    // cv.json: publications dated on or before profile.updated, split into journal articles and
+    // letters ("kind": "letter"); the as-of month is the month of profile.updated.
+    const asOf = DATA.profile.updated;
+    const published = DATA.entries.filter((e) => e.type === "publication" && (e.date || "") <= asOf);
+    const articles = published.filter((e) => e.kind !== "letter");
+    const letters = published.length - articles.length;
+    const [ay, am] = asOf.split("-");
     const counts = {
-      "peer-reviewed": pubs.length,
-      "first-author": pubs.filter((p) => p.role === "first" || p.role === "co-first").length,
-      "counts-as-of": DATA.profile.countsAsOf,
-      updated: DATA.profile.updated,
+      articles: articles.length,
+      "first-author": articles.filter((p) => p.role === "first" || p.role === "co-first").length,
+      letters: letters ? `, and ${plural(letters, "letter")} to the editor` : "",
+      "counts-as-of": `${new Date(Date.UTC(+ay, +am - 1, 1)).toLocaleString("en-US", { month: "long", timeZone: "UTC" })} ${ay}`,
+      updated: asOf,
     };
     document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = counts[el.dataset.count] ?? ""));
     // Sentences built from counts stay hidden in the static HTML until they can be filled.
