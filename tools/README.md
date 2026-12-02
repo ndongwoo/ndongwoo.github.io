@@ -31,7 +31,7 @@ uses for branch deploys) and verifies that the published file set is complete an
 
 | Script | Output | Needs |
 |---|---|---|
-| `hero_art.py` | hero SVG between the `hero-art` markers in `index.html` (inner-ear schematic + ClinKBE v0.3.0 BPPV DAG topology; sources documented in the file) | standard library |
+| `hero_art.py` | hero SVG between the `hero-art` markers in `index.html` (inner-ear schematic + ClinKBE v0.3.4 BPPV DAG topology; sources documented in the file) | standard library |
 | `og_card.py` | `assets/img/og-card.jpg`, 1200×630 social preview | Pillow, local Chrome/Edge |
 | `trim_bootstrap.py` | `assets/vendor/bootstrap/css/bootstrap.subset.min.css` from upstream `bootstrap.min.css` | tinycss2 |
 | `subset_icons.py` | `assets/vendor/bootstrap-icons/bootstrap-icons.subset.css` + `fonts/bootstrap-icons.subset.woff2` from upstream files | fontTools, brotli (or Node.js) |

@@ -14,9 +14,10 @@ Two independent layers, deliberately placed apart and never connected:
      posteriorly.
 
 2. Directed acyclic graph: the exact topology (17 nodes, 16 parent->child edges) of the BPPV family
-   network in ClinKBE v0.3.0, a public release (https://github.com/ndongwoo/clinkbe, tag v0.3.0,
+   network in ClinKBE v0.3.4, a public release (https://github.com/ndongwoo/clinkbe, tag v0.3.4,
    knowledge/bundles/vestibular/clinical_v0_3/generated/active_bppv_cpd_native_bn_v0_3.json;
-   Zenodo doi:10.5281/zenodo.22194098). Only structure is drawn; node names, states and CPDs are
+   Zenodo doi:10.5281/zenodo.24742552). The graph is identical in v0.3.0 through v0.3.4; those
+   releases changed evidence rules and input validation, not the network structure. Only structure is drawn; node names, states and CPDs are
    not shown, and no inference is performed or implied.
 
 Usage:  python tools/hero_art.py        (rewrites the block between the hero-art markers)
@@ -166,7 +167,7 @@ def labyrinth():
     return shapes, details, windows
 
 
-# ---------------------------------------------------------------- 2. DAG (ClinKBE v0.3.0, BPPV family)
+# ---------------------------------------------------------------- 2. DAG (ClinKBE v0.3.4, BPPV family)
 # parent -> child edges, copied from the public release (see module docstring).
 EDGES = [
     ("bppv_family_state", "latent_positional_triggered_brief_vertigo"),
