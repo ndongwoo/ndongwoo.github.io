@@ -126,6 +126,7 @@
     { "id":  "rev-bmc-genomics", "type":  "review", "date":  "2026-09", "title":  "Invited Peer Reviewer", "org":  "BMC Genomics", "journal":  "BMC Genomics", "basis":  "First invitation", "manuscripts":  1, "rounds":  4, "tags":  ["service"] },
     { "id":  "rev-bmc-rn", "type":  "review", "date":  "2026-09", "title":  "Invited Peer Reviewer", "org":  "BMC Research Notes", "journal":  "BMC Research Notes", "basis":  "First invitation", "manuscripts":  1, "rounds":  3, "tags":  ["service"] },
     { "id":  "rev-acta-neurochir", "type":  "review", "date":  "2026-10", "title":  "Invited Peer Reviewer", "org":  "Acta Neurochirurgica", "journal":  "Acta Neurochirurgica", "basis":  "First invitation", "manuscripts":  1, "rounds":  1, "tags":  ["service"] },
-    { "id":  "rev-jmcr", "type":  "review", "date":  "2026-11", "title":  "Invited Peer Reviewer", "org":  "Journal of Medical Case Reports", "journal":  "Journal of Medical Case Reports", "basis":  "First invitation", "manuscripts":  1, "rounds":  1, "tags":  ["service"] }
+    { "id":  "rev-jmcr", "type":  "review", "date":  "2026-11", "title":  "Invited Peer Reviewer", "org":  "Journal of Medical Case Reports", "journal":  "Journal of Medical Case Reports", "basis":  "First invitation", "manuscripts":  1, "rounds":  1, "tags":  ["service"] },
+    { "id":  "rev-lims", "type":  "review", "date":  "2026-12", "title":  "Invited Peer Reviewer", "org":  "Lasers in Medical Science", "journal":  "Lasers in Medical Science", "basis":  "First invitation", "manuscripts":  1, "rounds":  1, "tags":  ["service"] }
   ]
 }
