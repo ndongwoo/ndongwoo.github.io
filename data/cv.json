@@ -2,7 +2,7 @@
   "$schema": "./cv.schema.json",
   "profile": {
     "name": "Dongwoo NAM",
-    "updated": "2026-12-02",
+    "updated": "2026-12-07",
     "summary": "An otologic surgeon and physician-scientist with an MD from Seoul National University, a Master of Science in Statistics from Korea National Open University, and a PhD in Medicine (Otolaryngology) from Chungbuk National University. My clinical and research work spans otology, neurotology, vestibular medicine, clinical outcomes research, Bayesian clinical decision support, and computable clinical knowledge."
   },
 
@@ -115,7 +115,7 @@
     { "id": "out-2008-philippines", "type": "outreach", "scope": "international", "date": "2008-07", "title": "International Medical Outreach, Philippines", "org": "SMA (SDA Medical, Dental & Korean Medicine Students' Association)", "description": "Participated as a medical student (late July – early August 2008).", "tags": ["global"] },
     { "id": "out-2007-bangladesh", "type": "outreach", "scope": "international", "date": "2007-07", "title": "International Medical Outreach, Bangladesh", "org": "SMA (SDA Medical, Dental & Korean Medicine Students' Association)", "description": "Participated as a medical student (Jul 21 – Aug 3, 2007, including a post-mission vision trip).", "tags": ["global"] },
     { "id": "svc-bka-medical-committee", "type": "service", "start": "2025-02", "end": "2027-02", "title": "Member, Medical Committee, Badminton Korea Association", "org": "Badminton Korea Association (national sports federation under the Korean Sport & Olympic Committee)", "description": "Appointed committee member providing remote medical consultation to the association", "tags": ["service"] },
-    { "id": "svc-politzer-2026", "type": "service", "date": "2025-02", "dateLabel": "Appointed", "title": "Organizing Committee Member, 35th Politzer Society Meeting", "org": "Seoul, 2026", "tags": ["service", "otology"], "featured": true },
+    { "id": "svc-politzer-2026", "type": "service", "start": "2025-02", "end": "2026-11", "startVerb": "Appointed", "title": "Organizing Committee Member, 35th Politzer Society Meeting", "org": "Seoul, 2026", "tags": ["service", "otology"], "featured": true },
     { "id": "svc-cbnuh-mic", "type": "service", "start": "2023-05", "end": "2025-02", "title": "Vice Director, Medical Information Center, Chungbuk National University Hospital", "tags": ["service", "ai"] },
     { "id": "svc-cbnu-lecturer", "type": "service", "start": "2022-09", "end": "2024-08", "title": "Lecturer / Instructor, Chungbuk National University College of Medicine", "description": "with formal medical-student teaching during appointment at Chungbuk National University Hospital", "tags": ["service"] },
     { "id": "svc-sma-president-2010", "type": "service", "start": "2010-03", "end": "2011-02", "title": "President (28th term), SMA", "org": "SMA (SDA Medical, Dental & Korean Medicine Students' Association)", "description": "Led the student association (founded 1983) for its 28th term (2010–11), including organizing the 2010 Bangladesh medical outreach as team leader", "tags": ["service", "global"] },
