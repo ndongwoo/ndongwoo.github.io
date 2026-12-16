@@ -7,6 +7,8 @@
  *                (#timeline-list). Selection lives in the URL, e.g.
  *                ?type=publication  ?tag=vestibular  ?cell=talk.genetics  ?featured=1  ?sel=none  ?view=date
  *                (no parameters = everything, grouped by section)
+ *                ?entry=<id> opens that entry in the timeline and scrolls to it (blog posts link
+ *                here; the CV itself does not link to the blog).
  *
  * Fields that may contain inline HTML (authored by the site owner only):
  *   description, bullets[].  Everything else is escaped.
@@ -351,7 +353,7 @@
       : `${e.org ? `<p class="tl-org"><em>${esc(e.org)}</em></p>` : ""}${e.start ? `<p class="ev-range">${esc(rangeText(e))}</p>` : ""}${bodyHtml(e)}${linksHtml(e)}`;
     const tags = (e.tags || []).map((g) => `<button type="button" class="tl-tag" data-act="tag-only" data-col="${esc(g)}">#${esc(DATA.tags[g]?.label || g)}</button>`).join("");
 
-    return `<li class="ev ev-${kind} ev-type-${esc(e.type)}">
+    return `<li class="ev ev-${kind} ev-type-${esc(e.type)}" data-entry="${esc(e.id)}">
       <button type="button" class="ev-line" aria-expanded="false">
         <time>${esc(kind === "entry" ? fmtWhen(e) : fmtDate(ev.date)) || "—"}</time>
         <i class="bi ${esc(t.icon)} ev-icon" title="${esc(t.label)}"></i>
@@ -451,16 +453,44 @@
     showOnly(colCells(el.dataset.filterTag));
   }
 
+  // ?entry=<id>: make sure that entry is selected, then return it so boot can open it.
+  function entryFromUrl() {
+    const id = new URLSearchParams(location.search).get("entry");
+    const e = id && DATA.entries.find((x) => x.id === id);
+    if (!e) return null;
+    if (!isShown(e)) {
+      featuredOnly = false;
+      entryCols(e).forEach((c) => sel.add(cellKey(e.type, c)));
+    }
+    return e;
+  }
+
+  function openEntry(e) {
+    const list = document.getElementById("timeline-list");
+    const li = list.querySelector(`li[data-entry="${CSS.escape(e.id)}"]:not(.ev-end)`) || list.querySelector(`li[data-entry="${CSS.escape(e.id)}"]`);
+    if (!li) return false;
+    const line = li.querySelector(".ev-line");
+    line.nextElementSibling.hidden = false;
+    line.setAttribute("aria-expanded", "true");
+    li.classList.add("open", "ev-focus");
+    const top = li.getBoundingClientRect().top + window.scrollY - Math.round(window.innerHeight / 3);
+    window.scrollTo({ top: Math.max(top, 0), behavior: "auto" });
+    line.focus({ preventScroll: true });
+    return true;
+  }
+
   function initTimeline() {
     ROWS = Object.keys(DATA.types);
     COLS = [...Object.keys(DATA.tags), NONE];
     computeNonEmpty();
     readUrl();
+    const focus = entryFromUrl();
     renderControls();
     renderTimeline();
     const root = document.getElementById("timeline");
     root.addEventListener("click", onTimelineClick);
     root.addEventListener("change", onTimelineChange);
+    return focus;
   }
 
   /* ---------- boot ---------- */
@@ -473,11 +503,12 @@
     .then((data) => {
       DATA = data;
       renderCv();
-      if (document.getElementById("timeline")) initTimeline();
+      const focus = document.getElementById("timeline") ? initTimeline() : null;
       document.addEventListener("click", onTopicLink);
       document.addEventListener("keydown", (ev) => { if (ev.key === "Enter") onTopicLink(ev); });
-      // Content above may have changed height; re-apply the hash scroll.
-      if (location.hash && document.querySelector(location.hash)) {
+      // Content above may have changed height; re-apply the hash scroll (or open ?entry=).
+      if (focus) setTimeout(() => openEntry(focus), 0);
+      else if (location.hash && document.querySelector(location.hash)) {
         const target = document.querySelector(location.hash);
         setTimeout(() => window.scrollTo({ top: target.offsetTop, behavior: "auto" }), 0);
       }

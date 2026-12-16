@@ -3,7 +3,7 @@
 rules for classes this site never uses.
 
 A rule is kept when, for at least one of its selectors, every class it names appears somewhere
-in index.html, assets/js/*.js or data/cv.json (selectors without classes - reboot, element and
+in index.html, assets/js/*.js, data/cv.json or blog/**/*.html (selectors without classes - reboot, element and
 attribute rules, :root variables - are always kept). Nothing is rewritten: kept rules are copied
 verbatim from the upstream file, which stays in the repo as the source. Re-run after using a new
 Bootstrap class.  Requires tinycss2 (see tools/requirements.txt).
@@ -20,7 +20,8 @@ import tinycss2
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets/vendor/bootstrap/css/bootstrap.min.css"
 OUT = ROOT / "assets/vendor/bootstrap/css/bootstrap.subset.min.css"
-SOURCES = [ROOT / "index.html", ROOT / "data/cv.json", *sorted((ROOT / "assets/js").glob("*.js"))]
+SOURCES = [ROOT / "index.html", ROOT / "data/cv.json", *sorted((ROOT / "assets/js").glob("*.js")),
+           *sorted((ROOT / "blog").rglob("*.html"))]
 
 CLASS_RE = re.compile(r"\.(-?[_a-zA-Z][\w-]*)")
 

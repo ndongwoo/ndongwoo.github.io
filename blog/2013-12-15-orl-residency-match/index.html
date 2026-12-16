@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>이비인후과 0년차입니다 · Dongwoo Nam</title>
+  <meta content="" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2013-12-15-orl-residency-match/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="이비인후과 0년차입니다 · Dongwoo Nam">
+  <meta property="og:description" content="">
+  <meta property="og:url" content="https://nam.md/blog/2013-12-15-orl-residency-match/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>이비인후과 0년차입니다</h1>
+        <p class="blog-meta"><time datetime="2013-12-15">2013년 12월 15일</time></p>
+      </header>
+      <div class="blog-body">
+<h4>10월 8일</h4>
+<p>인턴 하계수련회에서 공지한 바대로, 올해부터 이비인후과도 사전면접(arrange)을 하기로 했다.<br>
+사전면접에 앞서, 이비인후과 설명회가 이날 저녁에 열렸다.<br>
+나는 그날 아침에 상을 당해서 지방으로 내려가 있는 상태였기 때문에 설명회에 참석할 수 없었다.<br>
+설명회에서는 저녁식사를 하면서 지원동기를 포함하여 자기소개를 했고, 모임이 끝날 무렵에는 다음 주 중 면접에 참석 가능한 날짜를 조사했다고 한다.<br>
+나처럼 사정상 설명회에 참석하지 못한 지원자들에게는 면접에 참석 가능한 날짜를 알려달라는 문자 메시지가 왔다.</p>
+<h4>10월 12일</h4>
+<p>사전면접 날짜가 14일로 결정되었다고 통보받았다.<br>
+더불어 면접일 아침까지 주어진 양식에 맞추어 자기소개서를 작성하여 보내라는 연락도 받았다.</p>
+<h4>10월 14일</h4>
+<p>새벽에 일어나 2시간만에 자기소개서를 작성하여 마감 시한을 10분 남기고 제출했다.<br>
+분당서울대병원 소아과에서의 오전 근무를 마치고 면접 시간에 맞추어 서울대병원으로 갔다.<br>
+면접 대기실에는 남자 지원자 7명, 여자 지원자 4명이 있었다.<br>
+현역 원내턴이 아닌 사람들이 많이 지원했기 때문에 지난 주의 설명회에 참석하지 못한 나에게는 대부분이 초면이었다.<br>
+면접은 남자 먼저, 나이 많은 순서대로 1명씩 치렀다.<br>
+남자 중에서는 내가 2번째로 어렸기 때문에 전체 중 6번째로 면접을 보러 들어갔다.<br>
+들어가서 인사드리자마자 면접관 중 한 교수님께서 &quot;우리가 왜 자네를 뽑아야 하는지 설명해 봐&quot;라고 하셨다.<br>
+첫 질문이 워낙 강렬해서 이후의 다양한 면접 내용은 기억에 남지 않았지만, 면접 분위기는 나쁘지 않았다.<br>
+면접을 보고 나온 지원자들은 각자 하던 일을 하러 갔다.<br>
+나는 당직을 서기 위해서 다시 분당서울대병원으로 돌아왔다.</p>
+<h4>10월 17일</h4>
+<p>사흘 전에 보았던 면접 결과가 나왔고, 합격 여부를 듣기 위해서는 다시 서울대병원으로 찾아오라는 연락을 받았다.<br>
+함께 소아과에서 근무하는 다른 인턴에게 양해를 구하고 다시 본원으로 갔다.<br>
+교수님 연구실을 찾아 개별 면담 형식으로 합격 여부를 통보받았다.<br>
+사정상 자세하게 적을 수는 없지만 긍정적인 소식을 들어서 기뻤다.</p>
+<h4>11월 15일</h4>
+<p>의대생 커뮤니티 사이트에 &#x27;2014_레지던트_티오&#x27;라는 제목의 글이 올라왔다.<br>
+다시 말해 2014년 각 병원별 레지던트 1년차 정원이 확정되었다는 의미였다.<br>
+나의 관심사는 내년의 서울대병원 이비인후과 레지던트 정원 숫자가 기존의 7명으로부터 변동이 있는지 여부였다.<br>
+정원이 증가하는 것은 나의 당락에 영향을 미치지 않지만, 정원이 감소하는 경우에는 기존 합격자 중 불합격하는 경우가 생기기 때문이다.</p>
+<p>다행히 본원 4명, 분당 2명, 보라매 1명의 이비인후과 레지던트 정원에는 변화가 없었다.</p>
+<h4>11월 18일</h4>
+<p>원서 접수를 1주일 앞두고 레지던트 모집계획 공고가 서울대병원 채용정보 게시판에 올라왔다.</p>
+<p>원서 이외에도 몇 가지 서류가 필요했으나 자기소개서나 추천서 등과 같이 준비하기 까다로운 서류는 없었다.<br>
+다만 원서에 부착할 사진이나 토익 성적표는 부모님 집에 있어서 부모님께 가져다 달라고 부탁드렸다.</p>
+<h4>11월 21일</h4>
+<p>인턴 성적이 발표되었다(인턴 성적이 나왔다 참조).<br>
+만족할 만한 성적을 받았다.</p>
+<h4>11월 25일</h4>
+<p>비가 내리는 날씨임에도 불구하고 원서접수 첫날에 접수하기로 했다.</p>
+<p>작성했던 원서, 토익 성적표, 입금증 등의 서류를 가지고 예전에 인턴 원서 접수를 했던 곳과 동일하게 교육연구부 행정팀을 찾아 원서를 제출했다.</p>
+<p>앞의 3자리(011)는 병원 코드(서울대병원), 중간 2자리(16)는 지원과목 코드(이비인후과), 마지막 3자리(017)는 병원별 접수순서를 의미한다고 했다.</p>
+<p>현장 접수와는 별개로 온라인 원서접수도 해야 했는데, 분당서울대병원으로 돌아온 뒤에 잠시 시간을 내어 접수했다.<br>
+이후로는 응급실에서 근무하는 도중에 가끔씩 시간 날 때마다 레지던트 지원 현황을 새로고침하면서 시간을 보냈다.</p>
+<h4>11월 27일</h4>
+<p>오후 5시에 원서접수가 마감되었다.<br>
+원서 접수 이튿날 오전부터 1:1로 유지되던 이비인후과 경쟁률이 변함 없이 마감되었는지에 주로 관심이 있었다.</p>
+<p>다행해도 원서 접수가 마감될 때까지 추가 지원자는 없었다.</p>
+<h4>12월 8일</h4>
+<p>전날 당직이었지만 다행히도 잠은 충분히 잘 수 있었다.<br>
+팁스 책 2권 중 내과 파트를 챙겨서 병원을 나섰다.</p>
+<p>병원 정문 로비에서는 잠실고로 전공의 시험을 치러 갈 인턴들을 위한 버스가 마련되어 있었다.</p>
+<p>8시에 본원에서 출발해서 아침식사로 제공된 샌드위치를 먹으면서 공부하다 자다를 반복하다 보니 금세 잠실고에 도착했다.</p>
+<p>나는 수험표를 챙겨오지 않았기 때문에 잠실고 신관 1층에 위치한 시험본부에 찾아가서 신분증을 제시하고 수험표를 재교부받았다.</p>
+<p>내가 배정받은 고사장에 가 보니 수험번호 순서대로 자리가 배정되어 있었다.</p>
+<p>그제서야 사전면접에서 합격한 다른 이비인후과 지원자가 누구인지 알 수 있었다.</p>
+<p>공부를 조금 하다가 시험 시작 시간이 되었다.<br>
+문제에서 묻는 게 무엇인지가 보이는 게 대부분이어서 객관적인 문제 난이도가 쉽다고는 느꼈다.<br>
+그러나 사전면접에서 합격한 뒤로 도무지 공부가 손에 잡히지 않던 나에게는 답을 고르기가 힘든 문제들이 많았다.<br>
+시험이 끝난 이후에는 아침에 탔고 왔던 버스를 다시 타고 본원으로 돌아와서 안과 당직을 섰다.</p>
+<h4>12월 9일</h4>
+<p>전날 치른 전공의 시험 성적 통보를 하루 종일 기다렸다.<br>
+결국 오후 6시가 조금 지나서 각 과목별 점수, 총점, 지원자의 평균 점수가 문자로 발송되었다.<br>
+내 성적은 이비인후과 지원자 중에서는 평균에 약간 못 미치는 정도였고, 득점 백분율로 따지면 60%를 간신히 넘기는 수준이었다.<br>
+점수가 그다지 높지는 않았지만, 공부한 만큼 점수를 받았다고 생각했기 때문에 아쉬움은 없었다.</p>
+<h4>12월 11일</h4>
+<p>면접을 앞두고 6일 연속으로 당직을 서다 보니 마지막날 당직 때에는 체력이 바닥났다.<br>
+자정에 하려고 했던 일을 하지 못하고 잠들어 버려 새벽 4시부터 당직일을 시작했다.<br>
+일을 마무리한 뒤 씻고 나서 면접과 실기시험 준비를 시작한 것은 6시 반이었다.<br>
+6시 50분까지 면접 장소로 모여야 했기 때문에 나에게 주어진 시간은 많지 않았다.<br>
+그나마 면접 문제와 실기 시험의 기출문제는 알고 있었고, 아침부터 눈이 많이 내려 면접관 중 몇몇 교수님께서 늦으시면서 면접 시간도 늦춰졌다는 것은 나에게 다행이었다.<br>
+면접은 접수한 순서대로 한명씩 보았고, 이비인후과 지원자 중 가장 먼저 접수했던 나부터 면접을 보게 되었다.<br>
+면접 내내 분위기는 좋았고, 면접장을 나설 때에는 합격을 예감할 수 있었다.<br>
+7번째 지원자의 면접이 끝난 뒤에는 다같이 모여 실기시험을 치렀다.<br>
+기출문제의 유형은 알고 있었지만, 문제 유형을 알더라도 풀기 쉽지 않은 문제였다.<br>
+시험이 모두 마친 뒤에는 지원자들끼리 간단히 인사를 하고 연락처를 교환한 뒤에 흩어졌다.</p>
+<h4>12월 13일</h4>
+<p>면접날 저녁부터 난무했던 합격, 불합격에 관한 소식은 이날 오후 4시에 병원 홈페이지 채용정보 게시판을 통해서 합격자 명단이 발표될 때 사실 여부가 판명될 예정이었다.</p>
+<p>실제로는 오후 3시가 약간 지나자 합격자 명단이 공개되었다.</p>
+<p>이비인후과의 지원자 7명 모두 합격했다.<br>
+나중에 확인해 본 결과 사전면접을 치르지 않은 과들 중 일부는 경쟁률이 1대1이었음에도 불구하고 정원보다 적게 뽑기도 했다고 한다.<br>
+2007년에 같이 입학했던 의예과 동기 70여명 중 서울대병원 레지던트에 합격한 사람은 40명 정도라는 사실도 듣게 되었다.<br>
+경쟁을 뚫고 합격한 몇몇 동기들에게 합격을 축하하는 연락을 주고받았다.</p>
+<p>나는 이비인후과 레지던트 0년차가 되었다.<br>
+아직은 인턴이지만 내년에는 레지던트 1년차가 될 예정이라는 의미이다.<br>
+두 달 전부터 이렇게 되리라는 것을 알고는 있었지만, 막상 공식적인 합격 통보를 받으니 느낌이 달랐다.<br>
+불확실하기만 했던 내 미래 중에서 7년(레지던트 4년, 군대 3년)은 윤곽이 잡혔기 때문이다.<br>
+내가 원했던 과에 합격해서 수련받게 되어 기쁘지만, 한편으로는 몇 년간 밤낮없이 고생할 생각을 하니 걱정도 된다.<br>
+수련과정을 잘 마쳐서 훌륭한 이비인후과 의사가 되고 싶다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=exp-residency#timeline">Otorhinolaryngology Resident (2014-03)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2013-12-15-orl-residency-match" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2013-08-05-platelet-donation/"><span>이전 글</span>혈소판 헌혈을 했다</a><a class="blog-pager-newer" href="/blog/2014-10-10-in-training-exam/"><span>다음 글</span>2014년도 전공의 자율평가고사 (인트레이닝) 후기</a></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

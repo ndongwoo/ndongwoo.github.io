@@ -2,6 +2,9 @@
 # maintenance sources out of the published site.
 exclude:
   - tools/
+  # Blog sources (Markdown with front matter, which Jekyll would otherwise render); the
+  # published pages are the committed blog/**/index.html files from tools/build_blog.py.
+  - content/
   # Full upstream files, kept as sources for tools/trim_bootstrap.py and tools/subset_icons.py;
   # the page loads the generated *.subset files instead.
   - assets/vendor/bootstrap/css/bootstrap.min.css

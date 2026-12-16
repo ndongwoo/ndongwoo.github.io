@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Subset Bootstrap Icons (MIT, https://icons.getbootstrap.com) to the glyphs this site uses.
 
-Scans index.html, assets/js/*.js and data/cv.json for `bi-<name>` classes, then writes
+Scans index.html, assets/js/*.js, data/cv.json and blog/**/*.html for `bi-<name>` classes, then writes
   assets/vendor/bootstrap-icons/bootstrap-icons.subset.css
   assets/vendor/bootstrap-icons/fonts/bootstrap-icons.subset.woff2
 from the full upstream files (kept in the repo as the source). Re-run after adding an icon.
@@ -40,7 +40,8 @@ SRC_CSS = VENDOR / "bootstrap-icons.css"
 SRC_FONT = VENDOR / "fonts/bootstrap-icons0107.woff2"
 OUT_CSS = VENDOR / "bootstrap-icons.subset.css"
 OUT_FONT = VENDOR / "fonts/bootstrap-icons.subset.woff2"
-SOURCES = [ROOT / "index.html", ROOT / "data/cv.json", *sorted((ROOT / "assets/js").glob("*.js"))]
+SOURCES = [ROOT / "index.html", ROOT / "data/cv.json", *sorted((ROOT / "assets/js").glob("*.js")),
+           *sorted((ROOT / "blog").rglob("*.html"))]
 
 
 def used_icons():

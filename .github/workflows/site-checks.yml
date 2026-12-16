@@ -23,6 +23,8 @@ jobs:
         run: python -m json.tool data/cv.json > /dev/null
       - name: HTML agrees with cv.json
         run: python tools/check_site.py
+      - name: Blog pages match their sources (content/blog) and cv.json ids
+        run: python tools/build_blog.py --check
       - name: Bootstrap CSS subset matches the classes in use
         run: python tools/trim_bootstrap.py --check
       - name: Icon subset matches the icons in use
@@ -42,16 +44,19 @@ jobs:
           set -e
           for f in index.html CNAME data/cv.json assets/css/site.css assets/js/main.js assets/js/cv.js \
                    assets/img/og-card.jpg assets/img/hero-bg.jpg \
+                   blog/index.html data/blog.json assets/css/blog.css \
                    assets/vendor/bootstrap/css/bootstrap.subset.min.css \
                    assets/vendor/bootstrap-icons/bootstrap-icons.subset.css \
                    assets/vendor/bootstrap-icons/fonts/bootstrap-icons.subset.woff2; do
             test -f "_site/$f" || { echo "missing from site: $f"; exit 1; }
           done
-          for f in tools .github _config.yml assets/vendor/bootstrap/css/bootstrap.min.css \
+          for f in tools content .github _config.yml assets/vendor/bootstrap/css/bootstrap.min.css \
                    assets/vendor/bootstrap-icons/bootstrap-icons.css \
                    assets/vendor/bootstrap-icons/fonts/bootstrap-icons0107.woff2; do
             test ! -e "_site/$f" || { echo "should not be published: $f"; exit 1; }
           done
           cmp index.html _site/index.html   # served verbatim (no front matter, no Liquid)
           cmp data/cv.json _site/data/cv.json
+          cmp data/blog.json _site/data/blog.json
+          for f in blog/*/index.html; do cmp "$f" "_site/$f"; done   # blog pages served verbatim too
           echo "Pages build OK"
