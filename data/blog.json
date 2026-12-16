@@ -1,0 +1,186 @@
+{
+ "posts": [
+  {
+   "slug": "2018-02-02-orl-board-certification",
+   "title": "이비인후과 전문의입니다",
+   "date": "2018-02-02",
+   "lang": "ko",
+   "url": "/blog/2018-02-02-orl-board-certification/",
+   "cv": [
+    "lic-board-orl",
+    "exp-residency"
+   ]
+  },
+  {
+   "slug": "2014-10-10-in-training-exam",
+   "title": "2014년도 전공의 자율평가고사 (인트레이닝) 후기",
+   "date": "2014-10-10",
+   "lang": "ko",
+   "url": "/blog/2014-10-10-in-training-exam/",
+   "cv": [
+    "award-rite-2014"
+   ]
+  },
+  {
+   "slug": "2013-12-15-orl-residency-match",
+   "title": "이비인후과 0년차입니다",
+   "date": "2013-12-15",
+   "lang": "ko",
+   "url": "/blog/2013-12-15-orl-residency-match/",
+   "cv": [
+    "exp-residency"
+   ]
+  },
+  {
+   "slug": "2013-08-05-platelet-donation",
+   "title": "혈소판 헌혈을 했다",
+   "date": "2013-08-05",
+   "lang": "ko",
+   "url": "/blog/2013-08-05-platelet-donation/",
+   "cv": [
+    "award-redcross-silver",
+    "out-2012-laos"
+   ]
+  },
+  {
+   "slug": "2013-08-03-ncc-gynecologic-oncology-internship",
+   "title": "암센터 자궁외과 인턴 후기",
+   "date": "2013-08-03",
+   "lang": "ko",
+   "url": "/blog/2013-08-03-ncc-gynecologic-oncology-internship/",
+   "cv": [
+    "exp-internship"
+   ]
+  },
+  {
+   "slug": "2013-06-27-ncc-hbp-surgery-internship",
+   "title": "암센터 간담췌암외과 인턴 후기",
+   "date": "2013-06-27",
+   "lang": "ko",
+   "url": "/blog/2013-06-27-ncc-hbp-surgery-internship/",
+   "cv": [
+    "exp-internship"
+   ]
+  },
+  {
+   "slug": "2013-04-21-intern-procedures",
+   "title": "3월 인턴, 4월 인턴, 그리고 술기",
+   "date": "2013-04-21",
+   "lang": "ko",
+   "url": "/blog/2013-04-21-intern-procedures/",
+   "cv": [
+    "exp-internship"
+   ]
+  },
+  {
+   "slug": "2013-03-20-medical-license",
+   "title": "의사 면허를 받기까지",
+   "date": "2013-03-20",
+   "lang": "ko",
+   "url": "/blog/2013-03-20-medical-license/",
+   "cv": [
+    "lic-medical"
+   ]
+  },
+  {
+   "slug": "2013-02-11-kmle-written-exam",
+   "title": "의사고시 필기시험 후기",
+   "date": "2013-02-11",
+   "lang": "ko",
+   "url": "/blog/2013-02-11-kmle-written-exam/",
+   "cv": [
+    "lic-medical"
+   ]
+  },
+  {
+   "slug": "2013-02-10-kmle-clinical-skills-exam",
+   "title": "의사고시 실기시험 후기",
+   "date": "2013-02-10",
+   "lang": "ko",
+   "url": "/blog/2013-02-10-kmle-clinical-skills-exam/",
+   "cv": [
+    "lic-medical"
+   ]
+  },
+  {
+   "slug": "2013-01-23-kmle-results",
+   "title": "의사국가시험 합격 발표날",
+   "date": "2013-01-23",
+   "lang": "ko",
+   "url": "/blog/2013-01-23-kmle-results/",
+   "cv": [
+    "lic-medical"
+   ]
+  },
+  {
+   "slug": "2012-08-30-engineer-ip-practical-exam",
+   "title": "정보처리기사 실기시험 준비, 응시, 합격 후기",
+   "date": "2012-08-30",
+   "lang": "ko",
+   "url": "/blog/2012-08-30-engineer-ip-practical-exam/",
+   "cv": [
+    "lic-engineer-ip"
+   ]
+  },
+  {
+   "slug": "2012-07-28-laos-medical-outreach",
+   "title": "라오스 씨엥쾅 무료진료 – 2012년 여름 의료봉사",
+   "date": "2012-07-28",
+   "lang": "ko",
+   "url": "/blog/2012-07-28-laos-medical-outreach/",
+   "cv": [
+    "out-2012-laos"
+   ]
+  },
+  {
+   "slug": "2012-05-20-engineer-ip-written-exam",
+   "title": "정보처리기사 필기시험 준비, 응시 후기",
+   "date": "2012-05-20",
+   "lang": "ko",
+   "url": "/blog/2012-05-20-engineer-ip-written-exam/",
+   "cv": [
+    "lic-engineer-ip"
+   ]
+  },
+  {
+   "slug": "2012-04-27-engineer-ip-application",
+   "title": "정보처리기사 원서접수",
+   "date": "2012-04-27",
+   "lang": "ko",
+   "url": "/blog/2012-04-27-engineer-ip-application/",
+   "cv": [
+    "lic-engineer-ip"
+   ]
+  },
+  {
+   "slug": "2011-07-28-philippines-medical-outreach",
+   "title": "필리핀 따가이따이 의료봉사 – 2011년 여름",
+   "date": "2011-07-28",
+   "lang": "ko",
+   "url": "/blog/2011-07-28-philippines-medical-outreach/",
+   "cv": [
+    "out-2011-philippines"
+   ]
+  },
+  {
+   "slug": "2009-07-28-cambodia-medical-outreach",
+   "title": "캄보디아 의료봉사를 마치며",
+   "date": "2009-07-28",
+   "lang": "ko",
+   "url": "/blog/2009-07-28-cambodia-medical-outreach/",
+   "cv": [
+    "out-2009-cambodia"
+   ]
+  },
+  {
+   "slug": "2007-07-28-bangladesh-medical-outreach",
+   "title": "반딧불 – 2007년 여름, 방글라데시 의료봉사",
+   "date": "2007-07-28",
+   "lang": "ko",
+   "url": "/blog/2007-07-28-bangladesh-medical-outreach/",
+   "cv": [
+    "out-2007-bangladesh"
+   ]
+  }
+ ]
+}

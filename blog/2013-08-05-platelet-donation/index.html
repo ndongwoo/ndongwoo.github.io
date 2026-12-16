@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>혈소판 헌혈을 했다 · Dongwoo Nam</title>
+  <meta content="오프를 맞아 헌혈을 했다. 이번이 26번째 헌혈. 사실 자유롭게 헌혈을 하기 위해 학생 때부터 인턴 8월을 기다려 왔다. 이유는 간단했다. 말라리아 위험지역 여행력. 학생 때에 해외로 의료봉사활동을 갔고, 의료봉사지역은 대개 말라리아 위험 지역이었기 …" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2013-08-05-platelet-donation/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="혈소판 헌혈을 했다 · Dongwoo Nam">
+  <meta property="og:description" content="오프를 맞아 헌혈을 했다. 이번이 26번째 헌혈. 사실 자유롭게 헌혈을 하기 위해 학생 때부터 인턴 8월을 기다려 왔다. 이유는 간단했다. 말라리아 위험지역 여행력. 학생 때에 해외로 의료봉사활동을 갔고, 의료봉사지역은 대개 말라리아 위험 지역이었기 …">
+  <meta property="og:url" content="https://nam.md/blog/2013-08-05-platelet-donation/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>혈소판 헌혈을 했다</h1>
+        <p class="blog-meta"><time datetime="2013-08-05">2013년 8월 5일</time></p>
+      </header>
+      <div class="blog-body">
+<p>오프를 맞아 헌혈을 했다.<br>
+이번이 26번째 헌혈.</p>
+<p>사실 자유롭게 헌혈을 하기 위해 학생 때부터 인턴 8월을 기다려 왔다.<br>
+이유는 간단했다. 말라리아 위험지역 여행력.</p>
+<p>학생 때에 해외로 의료봉사활동을 갔고, 의료봉사지역은 대개 말라리아 위험 지역이었기 때문에 여행 후 1년간은 전혈, 혈소판 헌혈이 불가능하고 혈장 헌혈만 가능했다.<br>
+문제는 봉사활동을 여름(7월)마다 매년 다녀왔기 때문에 전혈, 혈소판 헌혈이 불가능한 기간이 1년씩 매 번 연장된다는 점이었다.<br>
+따라서 내가 전혈이나 혈소판 성분 헌혈이 가능하게 되는 것은 인턴이 되어 해외로 봉사활동을 다녀올 수 없게 된 이후였다.</p>
+<p>그리고 작년 라오스로 봉사대를 다녀온 지 1년이 지나 드디어 8월이 되었다.<br>
+마침 퇴근 후 헌혈을 할 여유가 생겨 일산동구청 근처에 있는 헌혈의 집을 찾았다.<br>
+꼼꼼한 문진 이후에 전혈 헌혈이 가능하다는 판정을 받았다.<br>
+처음에는 나에게 전혈 헌혈을 할 것인지를 물었으나, 내가 혈소판 헌혈을 하고 싶다고 얘기했다.<br>
+문진하던 간호사는 반가워하면서 내게 한 시간 반 정도의 시간 여유가 나는지 묻고 피검사를 했다.<br>
+오른팔에서 헌혈하겠다고 하니 내 왼팔에서 vacutainer에 채혈하여 EDTA bottle에 담는 것을 보며 &quot;CBC를 위해서 저렇게 많이 뽑을 필요 없이 0.5cc만 뽑으면 될텐데&quot; 하는 생각을 잠시 했다가 직업병이라는 생각이 들었다.<br>
+지혈하는 동안 금세 CBC 결과가 나왔고 혈소판 수치가 29k라서 헌혈하기에 충분하다는 얘기를 들었다.</p>
+<p>준비가 다 된 뒤에 누워 오른팔에서 헌혈을 시작했다.<br>
+책도 읽고 웹 서핑도 하다 보니 한 시간 정도의 시간이 지나갔고 어느새 헌혈은 끝나 있었다.<br>
+헌혈이 끝나갈 때쯤에는 입술도 저리고 몸에 힘도 빠져서 약간 힘들기도 했다.</p>
+<p>헌혈을 마치고 돌아오는 길은 길게 느껴지기는 했지만 약간의 보람이 있었기에 걸을만 했다.<br>
+매번 헌혈할 때마다 느끼는 보람이라는 것은 단순한 헌혈증이나 기념품에서 유래한 것이 아니다.<br>
+내가 만났던 혈액종양환자 중 한 명에게 내가 제공한 혈액이 제공될 수도 있다는 생각.<br>
+젊고 건강하다는 특권을 감사하게 여기고 이것을 보다 가치있게 쓰겠다는 생각.<br>
+지금이 아니면 할 수 없는 일은 지금 해야 한다는 생각.</p>
+<p>할 수 있을 때까지 헌혈은 계속할 생각이다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=award-redcross-silver#timeline">Red Cross Blood Donation Merit Medal (Silver) (2019-08)</a></li><li><a href="/?entry=out-2012-laos#timeline">International Medical Outreach, Laos (2012-07)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2013-08-05-platelet-donation" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2013-08-03-ncc-gynecologic-oncology-internship/"><span>이전 글</span>암센터 자궁외과 인턴 후기</a><a class="blog-pager-newer" href="/blog/2013-12-15-orl-residency-match/"><span>다음 글</span>이비인후과 0년차입니다</a></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -13,6 +13,7 @@ pip install -r tools/requirements.txt     # fonttools, brotli, tinycss2, pillow 
 |---|---|
 | `python tools/check_site.py` | the static HTML disagrees with `data/cv.json`: research cards ↔ `portfolio` fields, titles, DOIs, GitHub/Zenodo links, row card counts in `aria-label`, About summary, "Last updated", hero DAG topology |
 | `python tools/trim_bootstrap.py --check` | `bootstrap.subset.min.css` no longer matches the Bootstrap classes used in `index.html`, `assets/js/*.js`, `data/cv.json` |
+| `python tools/build_blog.py --check` | `blog/**/index.html` or `data/blog.json` differ from `content/blog/*.md`; a post's `cv:` id is not in `data/cv.json`; an image is missing; a source still points at the old WordPress blog |
 | `python tools/subset_icons.py --check` | the icon subset lacks, or carries extra, `bi-*` icons compared with those files |
 
 The workflow also builds the site with `actions/jekyll-build-pages` (the builder GitHub Pages
@@ -23,6 +24,7 @@ uses for branch deploys) and verifies that the published file set is complete an
 
 | After you… | Run |
 |---|---|
+| add or edit a post in `content/blog/` (or change the sidebar/footer in `index.html`) | `python tools/build_blog.py` |
 | edit `data/cv.json` | `python tools/check_site.py` (update the static About summary / date or research cards in `index.html` if it complains) |
 | use a new Bootstrap class | `python tools/trim_bootstrap.py` |
 | add or change an icon (`bi-*`) | `python tools/subset_icons.py` |
@@ -36,6 +38,7 @@ uses for branch deploys) and verifies that the published file set is complete an
 | `trim_bootstrap.py` | `assets/vendor/bootstrap/css/bootstrap.subset.min.css` from upstream `bootstrap.min.css` | tinycss2 |
 | `subset_icons.py` | `assets/vendor/bootstrap-icons/bootstrap-icons.subset.css` + `fonts/bootstrap-icons.subset.woff2` from upstream files | fontTools, brotli (or Node.js) |
 | `check_site.py` | — (check only) | standard library |
+| `build_blog.py` | `blog/index.html`, `blog/<slug>/index.html`, `data/blog.json` from `content/blog/*.md` (front matter + a small Markdown dialect documented in the file); page chrome is copied from `index.html`; each post page gets a comment box (`assets/js/comments.js` loads comment-sidecar from comments.mycafe24.com, thread key = post slug, site = `https://nam.md`, or the page origin on localhost) | standard library |
 
 ## Licences
 

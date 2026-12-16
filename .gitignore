@@ -1,2 +1,6 @@
 .claude/
 __pycache__/
+
+# Private working notes for the blog migration (kept local, never published)
+content/blog-review.md
+content/blog-migration-plan.md

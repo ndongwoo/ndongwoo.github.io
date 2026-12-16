@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>2014년도 전공의 자율평가고사 (인트레이닝) 후기 · Dongwoo Nam</title>
+  <meta content="7월 18일 대한이비인후과학회 홈페이지 공지사항에 2014년도 전공의 자율평가고사 시행 안내라는 제목의 글이 올라왔다. 시험을 위해 각 파견병원별로 일괄접수를 했다. 9월 1일 대한이비인후과학회 홈페이지 공지사항에 2014년도 자율평가고사 수험장 배정…" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2014-10-10-in-training-exam/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="2014년도 전공의 자율평가고사 (인트레이닝) 후기 · Dongwoo Nam">
+  <meta property="og:description" content="7월 18일 대한이비인후과학회 홈페이지 공지사항에 2014년도 전공의 자율평가고사 시행 안내라는 제목의 글이 올라왔다. 시험을 위해 각 파견병원별로 일괄접수를 했다. 9월 1일 대한이비인후과학회 홈페이지 공지사항에 2014년도 자율평가고사 수험장 배정…">
+  <meta property="og:url" content="https://nam.md/blog/2014-10-10-in-training-exam/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>2014년도 전공의 자율평가고사 (인트레이닝) 후기</h1>
+        <p class="blog-meta"><time datetime="2014-10-10">2014년 10월 10일</time></p>
+      </header>
+      <div class="blog-body">
+<p>7월 18일</p>
+<p>대한이비인후과학회 홈페이지 공지사항에 2014년도 전공의 자율평가고사 시행 안내라는 제목의 글이 올라왔다.<br>
+시험을 위해 각 파견병원별로 일괄접수를 했다.</p>
+<figure class="blog-figure"><img src="/assets/img/blog/2014-10-10-in-training-exam/notice-1.png" alt="" loading="lazy"></figure>
+<p>9월 1일</p>
+<p>대한이비인후과학회 홈페이지 공지사항에 2014년도 자율평가고사 수험장 배정 안내라는 제목의 글이 올라왔다.<br>
+자율평가고사에 응시한 연차별 113~124명의 이비인후과 전공의들의 명단과 각각에게 배정된 수험장이 함께 공지되었다.<br>
+나는 서울대병원에서 시험을 치게 되었다.</p>
+<figure class="blog-figure"><img src="/assets/img/blog/2014-10-10-in-training-exam/notice-2.png" alt="" loading="lazy"></figure>
+<p>시험일</p>
+<p>시험 전날부터 기출문제 공부를 시작했으나 당직과 겹쳐 밤 사이에 별로 공부를 하지 못했다.<br>
+시험 날 오전에서야 2012년 기출문제만 한 번 풀어볼 수 있었다.<br>
+오후 2시가 되자 고려대, 중앙대, 연세대, 서울대, 중앙보훈, 부산대, 경북대, 충남대, 전남대, 전북대병원 등 전국 10개 지정장소에서 2014년도 전공의 자율평가고사가 시작되었다.<br>
+각 고사장에 모인 전국 이비인후과 전공의들은 3시간동안 총 100개의 문제를 풀게 되었다.<br>
+나에게는 이과, 두경부외과에 비해 비과 문제가 어렵게 느껴졌다.<br>
+아는 문제는 답이 보여 금방 풀었고, 모르는 문제는 고민하더라도 답이 나오지 않을 것이므로 금방 찍었다.<br>
+알든 모르든 빠르게 답을 골랐기 때문에 퇴실이 가능한 4시가 되자 곧바로 답안지를 제출하고 퇴실할 수 있었다.<br>
+시험을 마치고 나가면서 답안지를 받을 수 있었고, 곧바로 내 점수를 알 수 있었다.<br>
+1년차는 50점만 넘어도 전국 순위권이라는 얘기를 들었기에 반타작만 하자는 생각으로 채점을 했다.<br>
+그러나 흐린 기억을 더듬어 찍었던 답들이 의외로 많이 맞아서 생각보다 높은 점수를 받아서 기뻤다.</p>
+<p>9월 24일</p>
+<p>외래 치프 선생님이 전체 카톡창에 자율평가고사 관련 공문을 스캔해서 올려주셨다.<br>
+공문의 내용은 지난 번 시험에서 정답이 바뀐 문제가 3개 있다는 것이었다.<br>
+확인해 보니 채점 당시에 답이 이상하다고 생각했던 문제들이었고, 정답이 정정된 결과 내 점수는 2점이 더 올랐다.</p>
+<p>10월 1일</p>
+<p>서울대병원은 전공의 자율평가고사 시험 성적에 신경쓰지 않는 분위기이기 때문에 나도 시험에 대해서는 잊고 지내고 있었다.<br>
+오후 회진을 준비하며 병동에 앉아 있는데 이비인후과 비서분이 나를 찾아오더니 축하한다면서 나에게 아래와 같은 공문을 전해주었다.</p>
+<p>종이에 적힌 내용이 무엇인지 깨닫고 나서 처음에는 실감이 안 났다가 뒤늦게야 기쁜 마음이 들었다.<br>
+한편으로는 내 실력에 비해 과분한 성적을 받은 것 같아 부담스럽기도 했다.<br>
+시상식 날짜가 당직날과 겹쳐서 당직을 바꾸다 보니 그날이 이비인후과 가을학회 첫날이고, 시상식이 개회식의 일부로 진행된다는 것을 알게 되었다.</p>
+<p>10월 10일</p>
+<p>포스터, 숙소 체크인 등을 위해 선발대로 대전을 찾아 전날 밤을 대전에 있는 레지던스에서 묵고 아침 일찍 학회장을 찾았다.<br>
+아침에 학회장에서 하기로 했던 일들을 마무리한 뒤 후발대와 합류하여 개회식장을 찾았다.<br>
+시상식의 차례가 되어 다른 수상자들과 함께 나도 호명되었다.<br>
+대한이비인후과학회 이사장님께 상장을 받았고 기념촬영도 했다.<br>
+이후에 학회장에서 만난 많은 사람들께 축하와 격려를 받아서 감사하고 기뻤다.</p>
+<p>학회가 마친 뒤 병원에 돌아와 지난 한달 동안 겪은 일을 돌이켜보면 벌써부터 꿈만 같다.<br>
+내년 인트레이닝에서는 시험 점수는 오르겠지만 올해와 같은 등수를 받기는 어려울 것이다.<br>
+그러나 시험 등수가 중요한 것이 아니라는 것을 알기 때문에 개의치 않는다.</p>
+<figure class="blog-figure"><img src="/assets/img/blog/2014-10-10-in-training-exam/sam_1996.jpg" alt="SAMSUNG CSC" loading="lazy"><figcaption>SAMSUNG CSC</figcaption></figure>
+<p>나에게는 훌륭한 이비인후과 의사가 되는 것이 중요한 목표이다.<br>
+앞만 보고 달려온 지난 수련기간을 이번 시험을 통해 돌아볼 수 있게 된 것이 큰 의미가 있다.<br>
+밥먹듯 끼니와 잠을 거르며 허우적거리기에 바빴던 지난 기간들이 헛되지 않았고, 내가 올바른 길을 걷고 있다는 것을 확인한 것이 이번 시험의 진정한 성과라고 생각한다.<br>
+앞으로 더 잘하기 위해 열심히 노력해야겠다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=award-rite-2014#timeline">1st Place, Resident In-Training Examination (2014-10)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2014-10-10-in-training-exam" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2013-12-15-orl-residency-match/"><span>이전 글</span>이비인후과 0년차입니다</a><a class="blog-pager-newer" href="/blog/2018-02-02-orl-board-certification/"><span>다음 글</span>이비인후과 전문의입니다</a></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

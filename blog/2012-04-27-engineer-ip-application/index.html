@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>정보처리기사 원서접수 · Dongwoo Nam</title>
+  <meta content="" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2012-04-27-engineer-ip-application/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="정보처리기사 원서접수 · Dongwoo Nam">
+  <meta property="og:description" content="">
+  <meta property="og:url" content="https://nam.md/blog/2012-04-27-engineer-ip-application/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>정보처리기사 원서접수</h1>
+        <p class="blog-meta"><time datetime="2012-04-27">2012년 4월 27일</time></p>
+      </header>
+      <div class="blog-body">
+<h4>정보처리기사 자격증</h4>
+<p>한국산업인력공단(<a href="http://www.hrdkorea.or.kr/" target="_blank" rel="noopener noreferrer">http://www.hrdkorea.or.kr/</a>)에서 시행하는 국가기술자격 중에 정보처리기사가 있다.<br>
+정보처리기사는 우수한 프로그램을 개발하여 업무의 효율성을 높이고, 궁극적으로 국가발전에 이바지하기 위해서 컴퓨터에 관한 전문적인 지식과 기술을 갖춘 사람을 양성하기 위해 제작된 자격이다.</p>
+<p>실무경험이 있는 경우 대학을 다닌 기간에 따라서 응시자격이 주어지고, 실무경험이 없는 경우에는 대학졸업(예정)자의 경우에 응시가 가능하다.<br>
+그 외에도 몇 가지 응시가능자격이 있지만 나와는 상관이 없기 때문에 자세히 소개하지는 않는다.</p>
+<h4>시험의 구성</h4>
+<p>시험은 필기와 실기의 2단계로 나누어 치러진다.<br>
+필기시험은 다음 5가지 과목에서 출제되고, 평락(60점)과 과락(40점)이 있다.</p>
+<ul><li>데이터베이스</li><li>전자계산기 구조</li><li>운영체제</li><li>소프트웨어 공학</li><li>데이터 통신</li></ul>
+<p>실기시험은 실제로 프로그램을 작성하는 것이 아니라, 다음 5가지 과목에서 주관식 유형으로 출제된다(많은 보기들 중에서 괄호 안에 알맞은 보기를 하나 선택하는 방식).</p>
+<ul><li>실무 알고리즘 응용</li><li>데이터베이스 실무 응용</li><li>업무 프로세스 실무 응용</li><li>신기술 동향</li><li>전산 영어 실무</li></ul>
+<p>실기시험의 경우 과락은 없고 평락(60점)이 있다.</p>
+<p>올해(2012년)의 경우 3번의 필기, 3번의 실기 시험이 있다.<br>
+그 중에서 2회 정보처리기사 필기 시험 접수가 오늘부터 시작됐다.<br>
+큐넷 웹사이트(<a href="http://www.q-net.or.kr/crf005.do?id=crf00503&amp;gSite=Q&amp;gId=&amp;jmCd=1320&amp;jmInfoDivCcd=A0&amp;gbnn=gbnSubtab1" target="_blank" rel="noopener noreferrer">http://www.q-net.or.kr/</a>)를 통한 인터넷 접수만 가능하고, 필기 원서 접수 비용은 18,800원이다.</p>
+<h4>시험 일정</h4>
+<p>필기 시험 원서 접수 기간은 4월 27일(금)부터 5월 3일(목)까지이고,<br>
+필기 시험 날짜는 5월 20일(일)이고,<br>
+필기 시험 합격자 발표는 6월 8일(금)이고,<br>
+실기 시험 원서 접수 기간은 6월 11일(월)부터 6월 14일(목)까지이고,<br>
+실기 시험 기간은 7월 7일(토)부터 7월 20일(금)까지이고,<br>
+최종 합격 발표는 8월 17일(금)이다.</p>
+<h4>합격률</h4>
+<p>작년(2011년)의 경우, 필기시험에 47,602명이 응시하여 18,919명이 합격했고(39.7%), 실기시험에는 29,167명이 응시하여 16,874명이 합격했다(57.9%).</p>
+<h4>원서접수</h4>
+<p>나는 올해 1회 정보처리기사 필기 접수 기간을 몰랐기 때문에 그냥 지나갔고, 이번 2회 시험에 응시하게 되었다.<br>
+지원 자격으로는 관련학과 대학졸업예정자를 선택했다.<br>
+따라서 필기 시험에 합격한다면 실기 시험 원서 접수 기간에 졸업 예정 증명서 또는 최종학년 재학(휴학) 증명서 또는 최종학년 제적 증명서를 추가로 제출해야 한다.</p>
+<p>나는 컴퓨터공학을 전공하지 않았기 때문에 이번에 치르는 과목들을 제대로 배운 적이 없고, 독학으로 준비해야 한다.<br>
+교재는 시나공 시리즈(정보처리기사 필기, 실기)를 구입해서 공부할 예정이다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=lic-engineer-ip#timeline">Engineer Information Processing (2012-08)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2012-04-27-engineer-ip-application" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2011-07-28-philippines-medical-outreach/"><span>이전 글</span>필리핀 따가이따이 의료봉사 – 2011년 여름</a><a class="blog-pager-newer" href="/blog/2012-05-20-engineer-ip-written-exam/"><span>다음 글</span>정보처리기사 필기시험 준비, 응시 후기</a></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

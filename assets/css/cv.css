@@ -149,3 +149,6 @@ td.tl-empty-cell { background: repeating-linear-gradient(45deg, transparent 0 4p
   float: none; width: auto; height: auto; background: none; color: inherit;
   font-size: 16px; margin-right: 6px; display: inline; line-height: 1;
 }
+
+/* Entry opened from a blog post link (?entry=<id>) */
+.ev-focus > .ev-line { background: #e7f3fb; box-shadow: inset 3px 0 0 #149ddd; }

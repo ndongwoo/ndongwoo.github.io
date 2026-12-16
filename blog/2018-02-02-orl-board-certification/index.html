@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>이비인후과 전문의입니다 · Dongwoo Nam</title>
+  <meta content="" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2018-02-02-orl-board-certification/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="이비인후과 전문의입니다 · Dongwoo Nam">
+  <meta property="og:description" content="">
+  <meta property="og:url" content="https://nam.md/blog/2018-02-02-orl-board-certification/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>이비인후과 전문의입니다</h1>
+        <p class="blog-meta"><time datetime="2018-02-02">2018년 2월 2일</time></p>
+      </header>
+      <div class="blog-body">
+<h4>9월 29일</h4>
+<p>원서 접수에 6개월 이내에 촬영한 여권용 사진이 필요하다 하여 근처 사진관을 방문하여 사진을 촬영하고, 사진 파일도 받았다.</p>
+<h4>10월 12일</h4>
+<p>이비인후과학회 홈페이지 (<a href="http://www.korl.or.kr/" target="_blank" rel="noopener noreferrer">http://www.korl.or.kr/</a>) 에 2018년 제61차 전문의자격시험 시행 안내라는 글이 올라왔다.</p>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/notice.png" alt="" loading="lazy"></figure>
+<p>요약하면 다음과 같은 순서로 진행하게 된다는 것이었다.</p>
+<ol><li>전문의자격시험 홈페이지에 응시자 정보 입력</li><li>원서 구매</li><li>원서 및 서류 제출</li><li>1차 시험</li><li>2차 시험</li></ol>
+<p><a href="http://exam.kams.or.kr" target="_blank" rel="noopener noreferrer">전문의자격시험 홈페이지</a>에 접속하여 회원가입을 하고  내 정보를 입력하고 사진, 의사 면허증, 수련과정 이수(예정)증명서를 업로드했다.</p>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/2.png" alt="" loading="lazy"></figure>
+<p>그런 뒤 원서비 (20만원) 을 결제했다.</p>
+<p>이비인후과 원서 접수시에 필요한 서류는 원서와 전공의 기록부였다.<br>
+원서 작성에는 어려움이 없었으나, 전공의 기록부에 채워야 할 내용이 많았다.<br>
+전공의 기록부를 미리 작성해두지 않은 사람들은 밀린 방학숙제 하는 느낌으로 며칠에 걸쳐 기록부를 작성해야 했다.</p>
+<h4>10월 24일</h4>
+<p>전공의 연회비 (30만원), 이비인후과 평생회비 (80만원), 응시료 (70만원) 을 송금했다.<br>
+원서와 전공의 기록부를 들고 이촌역 근처에 있는 이비인후과학회 사무국을 찾았다.</p>
+<p>전공의 기록부를 빈틈없이 작성했다고 생각했으나, 원내 집담회 (컨퍼런스) 제목이 누락된 것이 확인되어 병원에 다시 돌아와서 해당 부분을 보충했다.<br>
+그런 뒤 다시 방문하였을 때에는 문제 없어 무사히 서류 제출을 끝냈다.</p>
+<p>본격적인 시험 공부를 시작했다.</p>
+<h4>12월 25일</h4>
+<p>서울대병원 전공의협의회에서 전문의 시험날 차량 지원을 하여 메일로 신청했다.</p>
+<h4>1월 11일</h4>
+<p>전날 수험표를 출력해 두고 병원에서 밤까지 공부하다가 당직실에서 잤다.</p>
+<p>아침에 일어나 전공의협의회에서 마련한 버스를 타러갔다.<br>
+버스 앞에서 출석체크를 하면서 맥모닝과 생수를 주었다.</p>
+<p>버스는 고사장인 삼육대학교를 향했고, 8시가 조금 넘은 시각에 도착했다.<br>
+버스에서 내리니 의사협회에서 핫팩, 생수, 초콜릿바 등이 담긴 종이백을 나누어 주면서 응원해 주었다.</p>
+<p>고사장까지 찾아온 부모님께서 응원해주고 가셨다.<br>
+내가 시험 치를 128 고사장은 에스라관 2층이었고, 이비인후과와 정형외과가 모여 시험을 치게 되었다.</p>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/kakaotalk_20180131_100031955.jpg" alt="" loading="lazy"></figure>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/kakaotalk_20180131_100031328.jpg" alt="" loading="lazy"></figure>
+<p>8시 반까지 입실을 완료한 후, 9시에 시험이 시작되었다.<br>
+이전에 1교시 105문제, 2교시 35문제 (R형 20문제) 으로 공지되었던 것과 달리, 실제로는 1교시 100문제, 2교시 40문제였다.<br>
+대부분의 문제가 최근 기출문제와 유사하게 출제되었으나, 일부 문제는 오래된 기출문제나 인트레이닝 문제에서 출제되었다.<br>
+또한 새로 출제된 문제들 중에는 어렵거나 정답을 고르기 애매한 것들이 있었다.</p>
+<p>11시에 1교시 시험이 끝난 뒤 30분간의 쉬는 시간이 있었다.<br>
+쉬는 시간에 전자기기를 사용하는 것은 금지되었기 때문에 준비해간 책을 보며 공부했다.</p>
+<p>2교시는 11시 30분부터 12시 30분까지 1시간 동안 치러졌다.<br>
+앞의 20문제 (A형) 는 쉬운 편이었으나 뒤의 20문제 (R형) 는 어려웠다.</p>
+<p>시험이 끝난 뒤 교수님들께 인사드리기 위해 병원으로 향했다.<br>
+병원으로 오는 길에 몇몇 낯설거나 어려운 문제들의 답을 확인해 보았다.<br>
+생각보다 많이 맞아서 기뻤다.</p>
+<p>병원에 도착한 뒤에는 교수님들을 직접 찾아뵙거나 전화를 드렸다.</p>
+<p>2차 시험 기출문제집을 선배들에게 받았으나, 1차 시험 합격 발표 나기 전까지는 공부가 손에 잡히지 않았다.</p>
+<h4>1월 15일</h4>
+<p>오후 2시에 전문의 자격시험 홈페이지에서 합격자 명단이 공개되었으나 내 이름을 찾을 수 없었다.<br>
+당황하여 다른 동기들의 이름을 찾아보았으나 전부 없었다.<br>
+알고보니 착오로 작년 합격자 명단을 올린 것이었다.<br>
+얼마 뒤 새로 합격자 명단이 공개되었고 거기에는 내 이름이 있었다.<br>
+5시에는 대한의학회에서 합격 통지와 함께 사과 문자가 왔다.</p>
+<p>본격적인 2차 시험 준비를 시작했다.</p>
+<h4>1월 16일</h4>
+<p>동기 레지던트들끼리 각자 흩어져 공부하다가 시간을 맞추어 공부방으로 모였다.<br>
+알레르기내과에서 빌린 알레르기 피부반응검사 기구를 가지고 실습해 보기 위해서였다.<br>
+검사방법을 동영상으로 많이 보았으나 실물을 보기는 처음이었다.</p>
+<p>그런 뒤에는 후각검사실에 방문하여 비강통기도검사, 음향비강통기도검사, 후각검사 (CCSIT) 을 각각 실습해 보았다.</p>
+<p>이런 검사들을 실제로 연습해 보는 것이 많은 도움이 되었다.</p>
+<h4>1월 17일</h4>
+<p>동기 레지던트들이 모여 평형검사실을 방문하였으나, 나는 다른 공부를 하느라 가지 못했다.</p>
+<h4>1월 18일</h4>
+<p>다들 청력검사실에 모여 순음청력검사 (기도, 골도), 언어청력검사, 임피던스 검사, 청성뇌간유발반응역치검사 등을 실습해 보았다.</p>
+<h4>1월 19일</h4>
+<p>그동안 컴퓨터를 통해 기출문제 공부를 했으나, 시험날 대기실에서는 전자기기를 사용할 수 없기 때문에 인쇄된 공부자료가 필요했다.<br>
+시험을 하루 앞두고 최근 10개년의  2차시험 기출문제를 분과별로 모아 제본했다.</p>
+<p>제본한 기출문제를 한 번 다 본뒤 서울아산병원 근처의 모텔로 가서 잠을 청했다</p>
+<h4>1월 20일</h4>
+<p>서울아산병원에서 2차 시험을 쳤다.</p>
+<p>8시까지 입실하여 9시부터 시험이 시작되었다.<br>
+두 그룹으로 나누어 (A, B) 가나다순으로 시험을 치렀다.<br>
+나는 B그룹 3번째 조에 속해서 시험을 치게 되었다.</p>
+<p>귀, 코, 목 각각 3방씩 총 9방을 돌면서 문제를 풀었다.<br>
+각 방에서의 제한시간은 5분이었고, 끝나기 1분 전에 안내방송이 나왔다.</p>
+<p>나는 1개의 방에서만 시간이 모자랐고 나머지 8개의 방은 문제를 푼 뒤 시간이 남아서 가만히 앉아있어야 했다.<br>
+9개의 방의 시험을 다 돌고 난 뒤에는 합격을 예감할 수 있었다.</p>
+<p>내 시험이 끝난 뒤에는 강당에 모여 영화 2편을 감상하면서 다른 사람들의 시험이 끝날 때까지 기다렸다.<br>
+오후 4시가 되어 모든 사람들의 시험이 끝난 뒤 귀가했다.</p>
+<h4>2월 2일</h4>
+<p>1차 때와 마찬가지로 오후 2시에 홈페이지를 통해 합격자 발표가 나왔다.</p>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/pass-list.png" alt="" loading="lazy"></figure>
+<p>내 이름도 합격자 명단에 포함되어 있었다.</p>
+<p>지난 11년 (예과 2년, 본과 4년, 인턴 1년, 레지던트 4년) 간의 노력이 결실을 맺었다.<br>
+훌륭한 이비인후과 전문의가 되겠다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=lic-board-orl#timeline">Board Certification in Otorhinolaryngology-Head and Neck Surgery (2018-03)</a></li><li><a href="/?entry=exp-residency#timeline">Otorhinolaryngology Resident (2014-03)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2018-02-02-orl-board-certification" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2014-10-10-in-training-exam/"><span>이전 글</span>2014년도 전공의 자율평가고사 (인트레이닝) 후기</a><span></span></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

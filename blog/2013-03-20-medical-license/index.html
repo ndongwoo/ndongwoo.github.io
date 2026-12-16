@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>의사 면허를 받기까지 · Dongwoo Nam</title>
+  <meta content="2월 초, 신원조회를 위한 기본증명서를 국시원으로 보내라는 문자를 받았다. 근처 주민센터에 가서 기본증명서를 발급받아 등기로 발송해 두었다. 2월 말, 의사 면허를 발급받기에 필요한 마지막 서류인 졸업 증명서를 받자마자 면허자격 신청서, 의사진단서 등…" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2013-03-20-medical-license/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="의사 면허를 받기까지 · Dongwoo Nam">
+  <meta property="og:description" content="2월 초, 신원조회를 위한 기본증명서를 국시원으로 보내라는 문자를 받았다. 근처 주민센터에 가서 기본증명서를 발급받아 등기로 발송해 두었다. 2월 말, 의사 면허를 발급받기에 필요한 마지막 서류인 졸업 증명서를 받자마자 면허자격 신청서, 의사진단서 등…">
+  <meta property="og:url" content="https://nam.md/blog/2013-03-20-medical-license/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>의사 면허를 받기까지</h1>
+        <p class="blog-meta"><time datetime="2013-03-20">2013년 3월 20일</time></p>
+      </header>
+      <div class="blog-body">
+<p>2월 초, 신원조회를 위한 기본증명서를 국시원으로 보내라는 문자를 받았다.<br>
+근처 주민센터에 가서 기본증명서를 발급받아 등기로 발송해 두었다.</p>
+<p>2월 말, 의사 면허를 발급받기에 필요한 마지막 서류인 졸업 증명서를 받자마자 면허자격 신청서, 의사진단서 등의 다른 구비 서류와 함께 국시원으로 보냈다.<br>
+그런 뒤 매일 한 번씩 국시원 홈페이지(http://www.kuksiwon.or.kr/)에 들러서 내 면허 발급이 잘 진행되고 있는지 확인했다.</p>
+<p>그러나 매일 면허자격 발급 진행상황을 확인할 때마다 내 상태는 첫 단계인 신원조회 상태에 머물러 있었다.<br>
+급기야 다른 인턴들이 의사 면허를 배송받은 날이 될 때까지도 나의 면허 발급 진행상황은 신원조회 상태였다.<br>
+사실 의사 면허 발급이 늦더라도 병동 인턴 일을 하는 데에는 큰 지장은 없다.<br>
+다만, 퇴원 처방과 같이 의사 면허 번호가 필요한 처방의 경우에는 내가 할 수 없어서 다른 의사가 처방해 주어야 한다는 불편함이 있고, 교육연구부로부터 독촉 문자와 전화를 받게 되는 불편함이 있었다.<br>
+더 이상 기다릴 수 없어서 국시원에 전화하여 어떻게 된 것인지 물었더니, 내 등록 기준지에 서류를 보내서 신원조회 결과를 받아야 그 이후의 단계를 진행할 수 있는데, 아직 신원조회 결과를 받지 못했다는 답변을 얻었다.<br>
+내가 독촉전화를 할 수 있도록 등록 기준지의 담당 부서의 연락처를 알려달라고 하니 난감해 하면서 그렇게 하기 어렵다는 답변을 들었다.<br>
+하루종일 나와 비슷한 전화를 많이 받았을 것 같아, 알겠다고 하고 더 이상은 얘기하지 않고 통화를 끝냈다.</p>
+<p>그로부터 한 주일이 지났다.<br>
+여전히 내 면허 발급 진행상황은 변함이 없었다.<br>
+병원 교육수련부에서 독촉 전화를 받고 다시 국시원에 전화를 걸었다.<br>
+연락처를 남겨주면 담당자가 확인하고 다시 연락을 주겠다는 답변을 들었다.<br>
+오후에 VFSS를 하던 중에 모르는 번호로부터 전화가 걸려 왔다.<br>
+국시원이었고, 오늘부로 내 의사 면허가 발급되었다는 얘기를 해 주었다.</p>
+<p>VFSS 검사가 끝나고 병동 컴퓨터로 면허 발급 진행상황을 확인해 보니 면허증이 발급되었고 발송 준비중이라는 것을 확인할 수 있었다.<br>
+보건복지부 홈페이지(http://lic.mw.go.kr/search_license.jsp)에서 내 면허번호를 조회할 수 있었고, 11만번대인 내 면허번호 6자리를 확인했다.</p>
+<p>교육연구부에 전화하여 내 면허발급일자와 면허번호를 알려주고, EMR에 반영되도록 했다.</p>
+<p>오프날 저녁에 집에 가보니 내 앞으로 우편물이 배달되어 있었다.<br>
+그동안 그렇게 기다려왔던 의사면허였다.<br>
+열어보니 생각했던 것보다는 딱딱하지 않은 느낌이라서 신기했다.</p>
+<p>의사가 되었다는 것이 실감이 났다.<br>
+3주 동안의 인턴 생활을 잘 통과한 것에 대한 보상과 같은 느낌이 들었다.<br>
+이 면허가 아깝거나 부끄럽지 않은 의사가 되어야겠다는 생각을 했다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=lic-medical#timeline">Medical License (2013-03)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2013-03-20-medical-license" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2013-02-11-kmle-written-exam/"><span>이전 글</span>의사고시 필기시험 후기</a><a class="blog-pager-newer" href="/blog/2013-04-21-intern-procedures/"><span>다음 글</span>3월 인턴, 4월 인턴, 그리고 술기</a></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

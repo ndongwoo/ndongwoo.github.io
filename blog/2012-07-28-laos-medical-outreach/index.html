@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>라오스 씨엥쾅 무료진료 – 2012년 여름 의료봉사 · Dongwoo Nam</title>
+  <meta content="" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2012-07-28-laos-medical-outreach/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="라오스 씨엥쾅 무료진료 – 2012년 여름 의료봉사 · Dongwoo Nam">
+  <meta property="og:description" content="">
+  <meta property="og:url" content="https://nam.md/blog/2012-07-28-laos-medical-outreach/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>라오스 씨엥쾅 무료진료 – 2012년 여름 의료봉사</h1>
+        <p class="blog-meta"><time datetime="2012-07-28">2012년 7월 28일</time></p>
+      </header>
+      <div class="blog-body">
+<h3>가기 전</h3>
+<p>2007년에 대학교에 입학한 이래로 매 해 여름마다 봉사활동을 하러 해외에 다녀왔다.<br>
+올 해 여름에는 SMA에서 사랑나눔의사회와 협력하여 라오스로 단기 무료진료 봉사활동을 하기로 했다.<br>
+봉사활동 국가가 라오스로 결정된 이유는 사랑나눔의사회가 라오스 내의 씨엥쾅주와 협력교류관계를 맺으면서 다양한 활동을 하고 있었기 때문이었다.</p>
+<p>올 초에 방학 기간 조사를 할 때까지만 해도 이번 봉사대에 참가할 수 있을지는 확실하지 않은 상태였다.<br>
+학교 교육과정이 바뀌고 있는 중이었기 때문에 아직 여름방학이 있을지 없을지, 방학이 있다면 기간은 언제일지 정해지지 않은 상황이었기 때문이었다.<br>
+방학 기간 조사가 끝난 뒤 얼마 지나지 않아 내게 들려온 소식은 올해 여름방학이 있다는 것과, 그 방학이 1주일 동안이라는 것이었다.<br>
+곧이어 봉사대 기간이 확정되고 공지됐는데 그 시기는 내 1주일 동안의 방학 기간과 정확히 일치했다.<br>
+비전 트립에 참가할 수 없다는 점은 아쉬웠지만 봉사 기간만이라도 참여하기로 신청했다.<br>
+그러나 봉사대 참가는 쉽지만은 않은 결정이었다.<br>
+대학생이 된 이후로 그 동안 봉사활동을 제외한 해외여행은 학교에서 졸업여행으로 단체로 다녀온 제주도뿐이었기 때문에, 여름 방학이 있다면 해외여행을 다녀오고 싶은 마음도 있었고, 기숙사 생활로 인해 자주 만나지 못하는 가족들과 함께 시간을 보내고 싶은 마음도 있었기 때문이었다.<br>
+그럼에도 불구하고 봉사대 참가 신청을 하게 된 데에는 처음 가게 되는 라오스라는 국가에 대한 기대감이 있었고, 또한 올해가 지나고 나면 앞으로 몇 년 동안은 해외 무료진료 봉사활동을 하러 갈 시간을 낼 수 없다는 아쉬움과 절실함이 있었다.<br>
+6년여 전에 봉사대 참가를 위해 처음 만들었다가 유효기간이 끝난 여권을 새로 발급받는 것을 시작으로 봉사대 준비에 들어갔다.<br>
+어쩌다 보니 또다시 의과진료부장이라는 자리도 맡게 되었다.<br>
+봉사대 사전 모임과 교육 일정에 참여하면서 내가 할 수 있는 부분에서 봉사대 준비를 했다.</p>
+<p>회장 및 임원들이 수고하는 모습을 보면서 더 많이 돕지 못해 미안한 마음이 들었다.</p>
+<h3>7월 21일 – 출국</h3>
+<p>3시쯤 인천국제공항 출국층 D열에 가보니 낯익은 얼굴들이 기다리고 있었다.<br>
+오랜만에 만나는 얼굴들도 있었고 이날 처음으로 만난 얼굴들도 있었다.</p>
+<p>인원체크를 한 뒤에 출국 수속을 밟았다.<br>
+일행을 1그룹과 2그룹으로 나누어 짐을 부쳤다.<br>
+치과장비 등 짐을 부치는 데에 문제가 될 소지가 있는 짐들을 1그룹 학생들 이름으로 먼저 부쳤다.<br>
+2그룹에서는 나머지 단체짐들과 큰 캐리어들을 부쳤다.<br>
+담당 직원의 배려로 대부분의 캐리어들까지 부칠 수 있었다.</p>
+<p>짐 부치는 것을 마친 뒤에는 단체사진촬영을 하고, 탑승구에서 5시반까지 모이기로 하고 흩어졌다.</p>
+<p>조금 뒤에 사람들이 거의 다 모였고, 둥글게 서서 서로를 소개하는 시간을 가졌다.<br>
+단장님부터 시작해서 돌아가면서 자기 소개를 했다.</p>
+<p>5시간 동안 비행하여 비엔티엔에 있는 공항에 생각보다 일찍 도착해 수속을 밟았다.</p>
+<p>입국심사를 마치고 짐을 찾아 공항에서 기다리고 있는 사람들을 만났다.<br>
+목적지에 따라 짐을 나누어 싣고 학생들은 믹사리 파라다이스 호텔로, 선생님들은 찬타파냐 호텔로 떠났다.</p>
+<h3>7월 22일 – 씨엥쾅으로</h3>
+<p>봉사지로 가는 국내선 비행기를 타기 위해 공항에 도착해서 짐을 부쳤다.<br>
+짐이 많고 무거웠지만 항공사 측에서 많이 협조해 주어서 어렵지 않게 짐을 보냈다.</p>
+<p>출발 시각이 되어 비행기까지 걸어서 이동하면서 본 비행기의 모습은 아담하고 신기하다는 느낌을 주었다.<br>
+양쪽 날개에 하나씩 달려 있는 커다란 프로펠러는 이것이 국내선 비행기임을 알게 해 주었다.<br>
+위험하지 않을까 걱정하는 마음도 들었지만 약간 시끄럽고 덜컹거리는 것을 제외하고는 별 문제 없이 금방 비행이 끝났다.</p>
+<p>씨엥쾅에 도착해서 비행기에서 내리는 순간에 의외로 덥지 않은 날씨와 습하지 않은 공기 때문에 놀랐다.<br>
+더불어 봉사대 기간 동안 날씨 때문에 고생하지는 않을 것이라는 예감이 들었다.<br>
+그러나 다시 한 번 나를 놀라게 한 것은 버스터미널을 연상시키는 공항의 작은 규모였다.<br>
+비행기에서 내려서 공항까지 걸어가는 자갈밭도 낯설었고, 부쳤던 짐을 비행기에서 내려 리어카에 싣고 공항까지 나르는 모습도 낯설게 느껴졌다.</p>
+<p>공항에서 부쳤던 짐을 찾고 수속을 마친 후에 트럭 2대에 나누어 타고 숙소로 이동했다.</p>
+<p>1시간 정도 이동하여 쿤 지역에 있는 숙소에 도착했는데, 처음에는 낡은 학교 건물을 보고 실망했지만 실제 숙소는 학교 건물 뒤에 있는 기숙사 건물이었기 때문에 그나마 다행이라는 생각이 들었다.</p>
+<p>그런데 캐리어를 끌고 배정받은 방에 들어가 보니 말 그대로 아무것도 없었다.<br>
+신축 기숙사라고 해서 어느 정도는 예상했던 일이었지만 이 정도일 줄은 몰랐다.<br>
+방 바닥에도 아무것도 없어서 가져온 침낭을 깔고 자야 하는 상황이었다.<br>
+그나마 다행스러웠던 것은 콘센트가 충분히 있다는 사실이었다.<br>
+나중에 방마다 큰 생수통 하나와 휴지, 인원수만큼 컵과 돗자리가 제공되어서 도움이 되었다.</p>
+<p>식사를 마치고 봉사지인 병원으로 이동했다.<br>
+이곳의 공휴일인 일요일이었음에도 불구하고 현지에서 담당 공무원들, 관계자들, 직원들이 나와서 우리를 맞아 주었다.<br>
+한 선생님의 한-라 통역을 통해서 서로 소개와 인사를 나누는 시간을 가졌다.</p>
+<p>그런 뒤에 진료소로 사용될 병원을 둘러보면서 어디에 어떻게 진료실과 검사실 등을 배치할 지를 결정했다.<br>
+건물이 총 3개가 ㄷ자 모양으로 배치되어 있었는데 생각했던 것보다 건물들이 컸고, 출국 전에 알고 있었던 것과 다른 부분도 있었다.<br>
+가운데 건물은 의과 진료실로 사용하고 나머지를 각각 치과와 약국이 사용하기로 했다.<br>
+진료실과 약국간의 거리가 멀어서 EMR을 사용하여 인쇄하는 일이 쉽지 않겠다는 생각이 들었다.<br>
+가져온 짐을 풀고 장소에 맞게 세팅을 했다.<br>
+다들 자신이 해야 할 일을 알고 있어서 세팅이 잘 이루어졌다.<br>
+다른 사람들이 봉사지 세팅을 하는 동안 나는 EMR 사용을 위한 IP 공유기 설치를 했다.<br>
+약국과 진료실 사이의 거리 문제와 전원 공급 문제로 몇 가지 어려운 점이 있어서 시간이 오래 걸렸다.<br>
+결국 리허설을 해보지 못한 채로 저녁식사를 하러 이동했다.</p>
+<p>세팅 마무리를 마치고 숙소로 돌아왔을 때에는 이미 조 모임이 한참 진행 중이었다.<br>
+우리 조에서는 선생님 세 분께서 열띤 토론을 벌이고 있었다.<br>
+나는 지쳐 있었기 때문에 별다른 참여를 하지는 않았다.<br>
+조 모임이 마친 뒤에 방에 돌아와서 룸메이트 선생님과 함께 약속처방을 만들다가 돗자리 위에서 그냥 잠들었다.</p>
+<h3>7월 23일 – 진료 첫날</h3>
+<p>무료진료 첫날이다.</p>
+<p>전날 밤에 배낭을 꺼낼 틈도 없이 돗자리에 쓰러져 잠들었다.<br>
+잠들기 직전에 6시로 모닝콜을 맞추어 두었는데, 모닝콜이 울리기 전 새벽에 추워서 잠에서 깼다.</p>
+<p>식사하면서 학생들에게 이날의 배치표를 알려주었다.<br>
+나는 하루 종일 예진을 맡기로 되어 있었다.<br>
+힘들 거란 예상은 했지만 이때까지만 해도 얼마나 힘들지에 대한 감이 없었다.<br>
+봉사지로 이동해서 전날 밤에 확인했던 위치에 IP공유기를 설치했다.<br>
+이날 나누어준 사랑나눔의사회 조끼를 입고 그 위에 SMA 패치를 달았다.<br>
+진료 첫날이었기 때문에 봉사 시작 전에 개막식이 있었다.<br>
+9시 넘어서 행사가 끝나고 본격적인 진료가 시작되었다.<br>
+각자 배정받은 위치에서 봉사활동을 시작했다.<br>
+나는 전날 얼굴을 확인했던 라오스인 영-라 통역과 함께 예진을 시작했다.<br>
+진료가 시작된 지 얼마 지나지 않아 처방전의 문제가 있어서 EMR은 중단하고 수기로 전환했다.<br>
+아쉬웠지만 어쩔 수 없는 선택이었다.<br>
+그나마 수기와 병행했기 때문에 더 큰 혼잡은 빚어지지 않았다는 점은 다행이었다.<br>
+예진실은 처음에는 환자가 없어서 한산하다가 어느 순간부터 환자가 갑자기 몰려와서 병원 안이 혼잡해졌다.<br>
+원래의 계획은 접수를 마친 환자들이 건강교육을 받으면서 대기하고 있다가 진료소에 자리가 생기면 몇 명씩 데려와서 예진을 받도록 하는 것이었다.<br>
+그러나 계획과는 달리 차트를 가지고 있는 환자들이 번호 순서와 무관하게 진료실로 몰려들었다.<br>
+몇 명의 환자들만 진료실 안쪽으로 들여보내기 위해 진료실 정문을 잠가 두었으나, 진료실 정문에 있는 창문에 유리가 없이 뚫려 있어서 환자들이 창문 안으로 손을 넣어서 잠긴 문을 열고 예진실로 들어왔다.<br>
+직원 분들의 도움을 받아 환자들에게서 차트를 걷어다가 번호 순서대로 이름을 불러주어서 임시적으로 대처했지만 혼잡은 피할 수 없었다.<br>
+질서를 지키지 못하는 환자들을 보면서 지치고 화가 났지만, 막상 예진을 하면서도 이름만 적혀 있는 차트를 보면서 울컥했다.<br>
+성별, 나이, 활력징후 등을 접수에서 물어보고 측정해서 기록해 주었더라면 환자가 몰려드는 속도가 조절되어 예진실 내의 혼잡이 덜했을 거라는 생각이 들었고, 예진을 하면서 내가 모든 환자에게 나이를 물어보고 성별을 적을 필요가 없었을 거라는 생각이 들었기 때문이었다.<br>
+힘겨운 오전 시간을 보내고 점심 식사를 하면서 잠시 쉬었다.<br>
+오전에 문제가 되어서 중단했던 EMR을 점심 식사 후 쉬는 시간에 고쳤다.<br>
+문제가 되었던 부분은 핸드폰에서 EMR에 접속할 수 있도록 수정했던 부분이었다.<br>
+점심 식사 이후에도 오전과 마찬가지로 예진을 했다.<br>
+직원 분들과 현지 인력의 도움을 받아 진료소 정문을 열지 못하도록 지키고 있으니 출구로 사용하는 진료소 양 옆 문으로 환자들이 들어왔다.</p>
+<p>사실 이 과정에서 느낀 점이 있었다.<br>
+어떻게 해서든 진료소 안으로 들어오려고 하고 질서를 지킬 줄 모르는 사람들의 모습에서 처음에는 화가 났지만, 이러한 현상 뒤에는 그들의 절실함과 필요가 있었다는 생각을 하니 어느 정도는 이해할 수 있었다.</p>
+<p>한편으로는 이 환자들이 착하고 순박하다는 것도 느낄 수 있었다.<br>
+진료가 늦어지는 상황에서 기다리라고 한 마디 하면 그 말에 따라서 아무 불평 없이 계속 기다리고 있는 모습이 눈에 들어왔다.<br>
+오후 진료가 마칠 시간이 될 때까지 남아 있는 40명정도의 환자들에게는 내일 진료의 우선권을 주겠다고 하고 이름을 적고 별표 스티커를 주어 돌려보냈다.<br>
+차트는 병원에 보관했다.<br>
+예진을 마치고 나니 문제가 일단락 된 것 같아 한편으로는 마음이 놓였지만, 다른 한편으로는 내일부터 또 다시 예진을 해야 한다는 생각에 마음이 무거웠다.<br>
+잘 된 점과 개선할 점을 적어야 하는 피드백 용지를 직원 분께 받았다.<br>
+도무지 잘 된 점을 적을 뻔뻔함이 없어 고민하면서 저녁식사를 하러 식당으로 이동했다.</p>
+<p>식사 후에 피드백을 하다 보니 오후에 EKG실에 있었던 두 대원이 오후 내내 나 때문에 고생을 했다는 것을 알게 되었다.<br>
+한 대원은 EKG 기계에 과부하가 걸려서 멈춘 잠깐 동안에만 자리에 앉을 수 있었다고 했다.<br>
+다른 대원은 다리 통증을 주증상으로 호소한 할아버지를 예진 후에 심전도를 찍으러 보낸 것을 보고 울컥했다고 했다.<br>
+두 사람이 얼마나 고생했을 지를 생각하니 미안한 마음이 들었다.<br>
+사실 이날 문제가 되었던 부분은 어지럼증이었다.<br>
+대개의 사람들이 기립성 저혈압으로 의심되는 증상이 있었는데, 어지럼증을 호소하는 환자들에게 언제 어지러운 증상이 있는지 물어보지 않고 그냥 심전도를 찍으러 보냈기 때문에 심전도실에 과부하가 걸렸던 것이었다.<br>
+어지럼증을 호소하는 환자는 고령 환자인 경우에만 심전도를 찍기로 해서 EKG실의 과부하 문제를 해결하기로 했다.<br>
+예진실의 과부하 문제는 접수에서 소아 환자를 비롯한 몇몇 환자들의 경우 예진을 거치지 않고 곧바로 진료실로 환자들을 보내어 해결하기로 했다.<br>
+피드백이 마친 후에는 사랑나눔의사회 관계자의 특강을 들으며 라오스 보건사업에 대해서 배울 수 있었다.<br>
+식당에서의 일정이 마친 뒤에는 학생 숙소로 이동했다.<br>
+이날 밤에는 다 같이 모여 한 선생님의 이야기를 들었다.<br>
+아무 것도 해 줄 수 없는 환자를 만났을 때에, 그냥 보내는 것이 아니라 용기를 내어 기도를 해주었다는 얘기를 들으면서 감동을 받았다.<br>
+이날 내 능력의 한계를 만났을 때에 내가 대처한 모습이 생각났고, 내 모습과 그 선생님의 모습이 대비되어 부끄러움과 함께 깨달음을 얻었다.</p>
+<h3>7월 24일 – 진료 둘째 날</h3>
+<p>방 밖으로 나가 보니 비가 내리고 있었다.<br>
+비가 오면 환자가 적게 올 것이고, 그러면 전날만큼의 혼잡은 벌어지지 않을 것이라는 생각이 들어 다행이라는 생각이 들었다.</p>
+<p>병원에 도착했을 때에는 생각보다 사람이 적게 와 있었다.<br>
+다행이라는 생각부터 들었다.</p>
+<p>진료 준비를 하면서야 듣게 된 사실은 전날에 300여명의 환자들에게는 차트를 주어서 돌려보냈고 그 사람들이 오늘 오기로 했다는 것이었다.<br>
+차트를 전부 걷어서 보관하고 있다고 생각하고 세웠던 계획을 즉석에서 수정할 수밖에 없었다.<br>
+우선 전날에 걷어서 보관하고 있던 모든 차트를 통역들을 통해서 환자들에게 전부 다시 나누어 주었다.<br>
+오늘 처음 온 환자들의 경우에는 오늘은 진료를 받을 수 없고 다음 날에 찾아오도록 안내하고 번호표를 주어 돌려보냈다.<br>
+전날 마지막까지 남아 있다가 진료를 받지 못하고 돌아가면서 별표 스티커를 받았던 환자들을 우선적으로 접수 받아 진행했고 그 이후에는 차트번호가 빠른 사람부터 순서대로 들여보내서 진료했다.<br>
+방문진료는 한 선생님께서 학생 한 명과 함께 가시기로 했다.<br>
+체중과 키만 재기로 했던 기존 계획에서 바뀌어서 진료까지 하게 되었고, 방문진료로 배정해 두었던 사람들의 명단에도 변경이 있어서 혼란스러운 부분들이 있었다.</p>
+<p>나는 오전에 예진, 오후에 진료보조를 했다.<br>
+오전 예진은 한-라 통역을 하시는 한국인 통역 분과 함께 진행했다.<br>
+아무래도 한국인이었기 때문에 말이 잘 통했고, 의학 용어도 어느 정도 이해하셨기 때문에 예진하기가 힘들지 않았다.<br>
+또한 진료 둘째 날이어서 그런지 전날과는 비교가 되지 않을 정도로 질서 유지도 잘 되었다.<br>
+오후에는 단장님의 진료 보조를 하면서 물리치료/ECG도 함께 했다.<br>
+이날은 질서 유지에 초점을 맞추었기 때문에 EMR을 사용하지 않았다.<br>
+약속처방을 손으로 옮겨 적고 cosign을 하는 것도 나름 재미있는 작업이었다.</p>
+<p>식사 후에 피드백은 훈훈한 분위기 속에서 진행되었다.</p>
+<p>이어서 한 내과 선생님의 지중해빈혈에 관한 사업에 대한 특강을 들었다.<br>
+라오스로 오는 비행기 속에서 그 선생님께 개인적으로 한 번 들었던 이야기였지만, 그때보다 구체적인 내용을 많이 들을 수 있었다.<br>
+그 선생님께 대한 존경스러운 마음이 들었다.</p>
+<h3>7월 25일 – 진료 셋째 날</h3>
+<p>아침 식사를 하면서 학생들에게 부서배치를 알려주었다.<br>
+이날도 전날과 마찬가지로 기술이전 세미나와 방문진료가 있는 날이었기 때문에 이러한 점을 고려하여 학생들을 배치했다.</p>
+<p>나는 병원에 남아 오전에는 예진을 하고 오후에는 내과진료보조를 하기로 했다.<br>
+예진은 전날과 마찬가지로 한국인 통역 분과 함께 진행했다.<br>
+전날부터 몸 상태가 좋지 않았지만 통역 분의 통역이 훌륭해서 힘들지 않게 오전 봉사활동을 할 수 있었다.<br>
+전날과 달랐던 점 중 하나는 봉사 첫날에 문제가 있어 중단했던 EMR을 다시 시작한 것이었다.<br>
+다만 약국에서 처방전을 인쇄하는 것은 거리가 멀어 포기하고 진료실 내에서 처방전을 인쇄해서 환자에게 주면 환자가 자신의 차트와 처방전을 가지고 약국에 가서 약을 처방 받는 방식으로 진행했다.<br>
+오전에는 시험적으로 산부인과 진료실에 노트북과 프린터를 설치해 두고 산부인과 환자를 대상으로만 사용했는데 별 문제가 없었다.<br>
+오전 봉사활동을 무사히 마치고 점심식사를 한 뒤 남는 시간에는 물리치료실에 누워서 쉬고 싶은 마음이 굴뚝같았다.<br>
+그러나 오후부터는 다른 선생님들께서도 EMR을 사용하시기로 했기 때문에 프린터와 네트워크를 설정하느라 쉴 틈이 없었다.<br>
+산부인과 진료실에 설치되어 있던 프린터를 내과 진료실로 옮기고 한 선생님의 노트북과 연결했다.<br>
+설치된 프린터를 네트워크로 공유하여 다른 노트북에서도 그 노트북을 통해 인쇄가 되도록 했다.<br>
+산부인과 환자들의 처방전의 경우에는, 산부인과 진료 보조 담당이 내과 진료실에 찾아와서 인쇄된 처방전을 받아가기로 했다.</p>
+<p>곧이어 오후 진료가 시작되었고, 나는 내과 진료실에서 한 내과 선생님의 진료를 보조하면서 EMR도 관리했다.<br>
+본과 3학년 때에 병원에서 내과 실습을 할 때에는 주로 입원 환자를 보았고 내과 외래를 참관할 기회는 드물었다.<br>
+이번에 그 선생님의 외래 보조(실제로는 참관)를 하면서 내과 외래가 이렇게나 체계적이고 흥미롭다는 점을 처음으로 느꼈다.<br>
+가장 기억에 남는 환자는 혈전이 있는 환자였는데, 초음파 상에서 좌심실 첨부에 커다란 혈전이 뚜렷하게 보여서 신기하기도 하고 조마조마하기도 했다.</p>
+<p>오후 내내 EMR에서는 별다른 문제가 없었고, IP공유기와의 무선 연결이 가끔씩 끊어지는 문제가 있었지만 이것은 쉽게 해결할 수 있는 문제가 아니었기 때문에 그대로 두었다.</p>
+<p>그러나 진료가 끝나갈 즈음에 EMR을 중단하고 수기로 전환할 수밖에 없었는데, 그 이유는 정전이 되었기 때문이었다.<br>
+사실 EMR 중단은 사소한 문제에 불과했다.<br>
+초음파 검사를 할 수 없게 되었다는 것이 진짜 문제였고, 창문이 없는 산부인과 진료실에서는 조명이 없이는 진료를 할 수 없다는 것이 또 다른 문제였다.<br>
+전원이 몇 분 안에 들어올 것이라는 얘기를 듣고, 그 때까지는 내 핸드폰의 플래시를 조명으로 사용하여 산부인과 진료를 보조하기로 했다.<br>
+그러나 20분이 넘게 지나도록 정전이 지속되었고, 결국 한 간호사님께 조명 역할을 넘겼다.<br>
+진료가 마칠 때까지 전원은 들어오지 않았다.</p>
+<h3>7월 26일 – 마지막 진료와 폐회식</h3>
+<p>무료진료 마지막 날이다.</p>
+<p>이날은 전날과 달리 방문진료가 없어서 인원을 배치하기에 수월했다.<br>
+EMR을 사용하는 것은 전날과 마찬가지였다.<br>
+나는 오전에 예진으로 시작했지만 도중에 다른 선생님과 역할을 바꾸어 내과 진료보조를 하게 되었다.</p>
+<p>오후에는 오전과 마찬가지로 다시 같은 선생님의 진료보조를 하게 되었다.<br>
+오전과의 차이점은 한 선생님께서 내과 진료실에서 자리를 옮기셔서 남자 물리치료실에서 진료하시게 되었다는 점이었다.<br>
+물리치료실에서도 무선 인터넷이 접속되어 처방전 인쇄는 할 수 있었다.<br>
+그러나 산부인과 진료실과 마찬가지로 인쇄된 처방전을 가지러 진료 보조 학생이 내과 진료실을 오가야 했다.<br>
+이날 오후 진료는 오후 3시까지 하기로 했다.<br>
+진료가 마쳐갈 즈음에는 처방전을 인쇄할 종이와 잉크가 거의 다 떨어져서 초조했다.<br>
+결국 종이는 다 떨어졌고 사용하지 않은 진료차트를 이면지로 사용하여 처방전을 인쇄했다.<br>
+다행히 마지막 처방전을 인쇄할 때까지 잉크는 끊기지 않았다.<br>
+진료를 마친 뒤에 짐 정리를 시작했지만 끝내지 못했다.<br>
+폐회식을 마친 뒤에 다시 돌아와 짐 정리를 하기로 하고 몇 명씩 차를 나누어 타고 폐회식 장소로 이동했다.<br>
+폐회식 장소는 마을회관 같은 곳이었는데, 규모는 생각보다 컸다.</p>
+<p>폐회식이 시작되고 라오스 씨엥쾅주의 ‘지도사’의 인사말과 단장님의 말씀을 비롯하여 이런 행사에 으레 포함되는 순서들이 진행되었다.</p>
+<p>인사말들이 끝난 뒤에는 봉사대원 한 명씩 나와서 도지사로부터 표창장을, 병원장으로부터 선물을 전달받았다.</p>
+<p>식사 후에는 종이로만 피드백을 하고, 늦은 감이 있지만 그 동안 수고해주신 직원 분들과 통역 분들을 소개하고 둥글게 서서 노래를 불러주었다.<br>
+통역 분들도 라오스의 ‘이별의 노래’를 기타 반주와 함께 들려주었다.<br>
+통역 분들에게 작별 인사를 하고 남은 짐들을 정리하기 위해 다시 병원으로 이동했다.<br>
+물품들의 목록과 수량을 확인하고 박스를 분류하는 작업을 했다.<br>
+당장 다음 날 아침까지 진료 통계를 산출해야 하는 상황을 맞아 나는 짐 정리에 참여하지 않고 차트 정리를 하기 위한 프로그램을 만들었다.</p>
+<p>짐 정리를 마친 뒤에는 숙소로 이동했다.<br>
+나는 숙소에서 차트 정리를 위한 프로그램을 완성하고 뒤늦게야 동행한 기자님께서 준비한 사진전을 보러 갔다.<br>
+사진들마다 이야기가 있었고 감동과 즐거움이 있었다.<br>
+내가 나온 사진 중에는 전날 정전되었을 때에 산부인과 진료실의 조명 역할을 하던 일명 ‘용감한 녀석들’ 사진이 가장 인상적이었다.<br>
+참고로 그 사진은 스무 번 넘는 반복 촬영 끝에 얻어진 작품이다.</p>
+<p>나는 노트북을 이용하여 좀 전에 만든 차트 정리 프로그램으로 단장님과 함께 차트 정리를 했다.</p>
+<p>그 뒤에는 의대 고학년인 선배 두 명이 차트정리에 합류했다.<br>
+그러나 일손이 부족해서 금방 끝나지 않았다.<br>
+결국 자고 있던 후배 한 명을 깨워서 데리고 와서 함께 차트 정리를 했다.<br>
+도중에 단장님께서는 먼저 쉬러 가셨다.<br>
+나머지 사람들은 새벽 3시까지 남아서 700여명의 환자 자료를 입력했다.<br>
+다들 너무 고생해서 고맙고 미안한 마음이 들었고 한국에 돌아오면 이들에게 좋은 식당에서 식사를 대접하리라고 마음을 먹었다.<br>
+결국 새벽 3시가 되자 체력의 한계를 만나 다들 자러 돌아갔다.<br>
+남은 환자 300여명의 자료를 입력하다 보니 날이 밝았다.<br>
+중간중간에 생전 보지 못했던 거대한 곤충들을 화장실에서 만나서 잠이 확 달아났다.<br>
+새벽 6시쯤에는 일찍 일어난 선생님 한 분이 구경을 오시기도 했다.<br>
+결국에는 모든 입력 작업을 끝냈다.<br>
+아침에 눈을 뜬지 24시간만에 잠자리에 들었다.</p>
+<h3>7월 27일 – 비엔티안으로</h3>
+<p>1시간 좀 넘게 눈을 붙였다가 일어났다.</p>
+<p>원래는 도자기 평원에 갈 예정이었지만 시간이 늦어져서 못 가게 되었다.<br>
+대신에 근처에 있는 불상을 구경하러 갔다.</p>
+<p>다들 이게 유일한 관광이라 생각해서인지 사진을 많이 찍었다.</p>
+<p>관람이 마친 뒤에 차를 다시 타고 공항으로 갔다.<br>
+11시에 출발하는 비행기를 타고 비엔티엔으로 이동했다.<br>
+비행시간은 30분 동안이었는데 비행기가 이륙하자마자 정신을 잃었다가 정신을 차려보니 비엔티엔 공항에 도착해 있었다.</p>
+<p>저녁식사를 마치고 나와서 다같이 메콩강가에 나란히 앉아서 시간을 보냈다.<br>
+다 같이 노래를 부르고 있으니 지나가던 라오 사람들이 신기하다는 듯이 한동안 구경하다가 떠나기도 했다.</p>
+<h3>7월 28일 – 귀국</h3>
+<p>마지막 저녁 식사 자리에서는 동행한 기자님께서 지중해 빈혈 환자들과 일대일 결연을 맺자는 내용의 영상을 만들어서 보여 주셨다.<br>
+나도 무언가 하고 싶다는 마음이 들었다.<br>
+봉사대를 훌륭하게 마무리하고 있다는 느낌이 들어 좋았다.</p>
+<p>8시 40분이 되어 다들 모였고 공항으로 출발했다.</p>
+<p>우리가 탈 비행기가 이날 비엔티엔 공항에서 떠나는 마지막 비행기라는 것을 전광판을 통해서 알 수 있었다.</p>
+<p>주변에 앉으신 선생님들께서 곤히 주무시는 모습을 보면서 나도 잠을 청했다.</p>
+<p>라오스에서의 마지막 밤은 그렇게 비행기 안에서 지나갔다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=out-2012-laos#timeline">International Medical Outreach, Laos (2012-07)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2012-07-28-laos-medical-outreach" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2012-05-20-engineer-ip-written-exam/"><span>이전 글</span>정보처리기사 필기시험 준비, 응시 후기</a><a class="blog-pager-newer" href="/blog/2012-08-30-engineer-ip-practical-exam/"><span>다음 글</span>정보처리기사 실기시험 준비, 응시, 합격 후기</a></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

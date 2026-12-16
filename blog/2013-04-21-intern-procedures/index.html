@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>3월 인턴, 4월 인턴, 그리고 술기 · Dongwoo Nam</title>
+  <meta content="인턴 생활 두 달째에 접어들면서 느끼는 즐거움 중에는 술기에 관한 것들이 있다. 평생 처음 해 보는 술기를 글만 읽고 가서 성공할 때의 짜릿함이 있고, 예전에는 잘 하지 못했던 술기를 이제는 자신감 있게 성공해낼 때의 즐거움도 있다. 특히 혈관 술기는…" name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/2013-04-21-intern-procedures/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="3월 인턴, 4월 인턴, 그리고 술기 · Dongwoo Nam">
+  <meta property="og:description" content="인턴 생활 두 달째에 접어들면서 느끼는 즐거움 중에는 술기에 관한 것들이 있다. 평생 처음 해 보는 술기를 글만 읽고 가서 성공할 때의 짜릿함이 있고, 예전에는 잘 하지 못했던 술기를 이제는 자신감 있게 성공해낼 때의 즐거움도 있다. 특히 혈관 술기는…">
+  <meta property="og:url" content="https://nam.md/blog/2013-04-21-intern-procedures/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <article class="blog-post">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">블로그</a></nav>
+      <header class="blog-head">
+        <h1>3월 인턴, 4월 인턴, 그리고 술기</h1>
+        <p class="blog-meta"><time datetime="2013-04-21">2013년 4월 21일</time></p>
+      </header>
+      <div class="blog-body">
+<p>인턴 생활 두 달째에 접어들면서 느끼는 즐거움 중에는 술기에 관한 것들이 있다.<br>
+평생 처음 해 보는 술기를 글만 읽고 가서 성공할 때의 짜릿함이 있고, 예전에는 잘 하지 못했던 술기를 이제는 자신감 있게 성공해낼 때의 즐거움도 있다.<br>
+특히 혈관 술기는 해볼수록 실력이 느는 것이 눈에 띄기 때문에 보람이 있다.</p>
+<h4>#1.</h4>
+<p>인턴 일을 시작한 지 얼마 지나지 않은 3월 초에 있었던 일이다.<br>
+정규 시간에는 정맥주사팀에서 정맥 채혈을 해주시지만, 그 이외의 시간에 채혈을 해야 할 경우에는 인턴이 하게 된다.<br>
+재활의학과에 입원한 환자에게서 아침에 채혈할 일이 있었다.<br>
+인턴을 시작한 뒤 처음으로 채혈하는 일이라 혈관도 굵고 잘 만져지는 할아버지 환자분이셨음에도 불구하고 채혈에 실패했다.<br>
+내가 채혈에 실패하자 말을 하지 못하는 환자분이 내 명찰을 잡고 오랫동안 살펴보셨다.<br>
+옆에서 지켜보던 보호자는 내가 학생이 아니라 의사가 맞다는 점을 환자에게 확인시켜 주셨지만, 나에게 채혈받지 않고 정규시간이 될 때까지 기다렸다가 정맥주사팀에게 채혈받겠다고 하셨다.<br>
+의사인데 간단한 채혈조차 하지 못하는 내 모습이 부끄럽고 창피하기도 하고 스스로에게 화가 나기도 했다.</p>
+<h4>#2.</h4>
+<p>마찬가지로 3월 초에 있었던 일이다.<br>
+기침보조기 교육 때문에 다른 병동에 갔다가 그 병동 인턴에게서 동맥혈 채혈을 도와달라는 부탁을 받았다.<br>
+그러나 그때까지 나도 여러 번 시도해서 한 번 밖에 성공해 보지 못한 술기였기 때문에 차마 도와주지 못했다.<br>
+도와주고 싶어도 도와줄 능력이 없어서 돕지 못했다는 사실이 나를 가슴 아프게 했다.</p>
+<h4>#3.</h4>
+<p>시간이 흘러 4월이 되었다.<br>
+본원 인턴 단체채팅창에 한 환자의 정맥관 삽관을 도와달라는 요청이 올라왔다.<br>
+수술 준비를 마치고 당직실에 올라와서 쉬고 있던 나는 도우러 갔다.<br>
+막상 가 보니 소아 환자였기 때문에 당황스러웠지만 그래도 환자가 협조적이어서 마음이 놓였다.<br>
+정맥관 삽관을 한 번에 성공하고 생리식염수로 확인한 뒤에 담당 간호사샘에게 말씀드리고 당직실로 돌아왔다.<br>
+혈관 술기에서 누군가를 도울 수 있을 정도로 발전한 내 모습이 자랑스러웠다.</p>
+<p>병동 인턴 생활과 수술장 인턴 생활을 하면서 다양한 술기를 경험해 보았지만 아직까지 한 번도 해 보지 못한 술기들도 있다.<br>
+지금까지 해 본 술기와 앞으로 하게 될 술기들을 한 번 정리해 보았다.</p>
+<h4>지금까지 해 본 술기</h4>
+<p>욕창 소독<br>
+수술 부위 소독<br>
+기관 캐뉼라 부위 소독<br>
+C-line 소독<br>
+동맥혈 채혈<br>
+정맥혈 채혈<br>
+A-line 채혈<br>
+C-line 채혈<br>
+혈액 배양을 위한 채혈<br>
+정맥관 삽관<br>
+케모포트 바늘 삽입<br>
+C-line 제거<br>
+심전도 검사<br>
+기관 캐뉼라 교체<br>
+Trans-tracheal aspiration<br>
+기침보조기 교육<br>
+L-tube 삽입<br>
+L-tube 제거<br>
+잔뇨량 검사를 위한 초음파 스캔<br>
+청결간헐도뇨<br>
+소변 배양을 위한 청결간헐도뇨<br>
+청결간헐도뇨 교육<br>
+도뇨관 삽입<br>
+도뇨관 제거<br>
+도뇨관 세척<br>
+락툴로스 관장<br>
+동의서 받기<br>
+광선치료 시술<br>
+엑시머 레이저 시술</p>
+<h4>앞으로 하게 될 술기</h4>
+<p>말초 동맥 확보<br>
+케모포트 바늘 제거<br>
+케모포트 바늘 교체<br>
+골수 생검 보조<br>
+흉관 제거<br>
+심폐소생술<br>
+복수 천자<br>
+요추 천자<br>
+손가락 관장</p>
+<h4>혈관 술기의 요령</h4>
+<p>동맥혈 채혈: 손목을 고정해 두고 요골동맥의 주행을 파악하고 맥박을 느끼면서 45도 각도로 찌른다.<br>
+정맥혈 채혈: 채혈할 혈관을 눈과 손가락으로 찾는다.<br>
+A-line 채혈: 별다른 요령이 없다.<br>
+C-line 채혈: 별다른 요령이 없다.<br>
+혈액 배양을 위한 채혈: 헥시딘으로 소독할 때에 베타딘을 깨끗이 닦아내어 혈관이 잘 보이게 한다.<br>
+정맥관 삽관: 굵고 직선인 정맥을 찾는다. 메디컷의 바늘과 sheath를 미리 분리해 본다. 말초 방향으로 비스듬히 피부를 당겨 고정하고 10도 각도로 찔러 피가 맺히면 sheath만 밀어넣는다.<br>
+케모포트 바늘 삽입: 별다른 요령이 없다.<br>
+C-line 제거: 환자에게 숨을 참게 한 상태에서 뽑아낸다.</p>
+<p>다음 달에는 내과에서 인턴을 하게 된다.<br>
+지금까지 해보지 못한 술기들을 하게 될 것이고, 같은 술기를 하더라도 좀 더 어려운 환자를 대상으로 하게 될 것이다.<br>
+힘들겠지만 그만큼 많이 배울 수 있었으면 좋겠다.</p>
+      </div>
+      <aside class="blog-cv" lang="en">
+        <h2><i class="bi bi-clock-history" aria-hidden="true"></i> In my CV</h2>
+        <ul><li><a href="/?entry=exp-internship#timeline">Rotating Internship (2013-03)</a></li></ul>
+      </aside>
+      <div class="blog-comments">
+        <h2><i class="bi bi-chat-left-text" aria-hidden="true"></i> 댓글</h2>
+        <aside id="comment-sidecar" data-page-id="2013-04-21-intern-procedures" data-lang="ko"></aside>
+      </div>
+      <nav class="blog-pager" aria-label="Posts"><a class="blog-pager-older" href="/blog/2013-03-20-medical-license/"><span>이전 글</span>의사 면허를 받기까지</a><a class="blog-pager-newer" href="/blog/2013-06-27-ncc-hbp-surgery-internship/"><span>다음 글</span>암센터 간담췌암외과 인턴 후기</a></nav>
+    </article>
+    <script src="/assets/js/comments.js?v=1" defer></script>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

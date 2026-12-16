@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <script>
+    /* Runs before first paint: marks JS as available and wires the mobile/tablet nav (toggle,
+       Escape, focus), so the menu works even if main.js fails to load. Content never depends on
+       JavaScript. While closed, the off-canvas sidebar is visibility:hidden (site.css), so its
+       links are not in the tab order. */
+    (function (d) {
+      var r = d.documentElement;
+      r.className = r.className.replace("no-js", "js");
+      function isOpen() { return d.body.classList.contains("mobile-nav-active"); }
+      function nav(open, restoreFocus) {
+        var t = d.querySelector(".mobile-nav-toggle");
+        d.body.classList.toggle("mobile-nav-active", open);
+        if (!t) return;
+        t.classList.toggle("bi-list", !open); t.classList.toggle("bi-x", open);
+        t.setAttribute("aria-expanded", String(open));
+        t.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        // Focus after the sidebar has become visible (it is visibility:hidden while closed).
+        if (open) setTimeout(function () { var first = d.querySelector("#navbar a"); if (first && isOpen()) first.focus(); }, 50);
+        else if (restoreFocus) t.focus();
+      }
+      window.siteNav = nav;
+      d.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".mobile-nav-toggle")) nav(!isOpen(), true);
+      });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) { e.preventDefault(); nav(false, true); }
+      });
+      // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
+      d.addEventListener("focusin", function (e) {
+        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+      });
+    })(document);
+  </script>
+
+  <title>블로그 · Dongwoo Nam</title>
+  <meta content="Dongwoo Nam&#x27;s Korean-language blog posts on medical school, the national licensing exam, internship, residency and board certification." name="description">
+  <meta content="Dongwoo Nam" name="author">
+  <meta name="theme-color" content="#050d18">
+  <link rel="canonical" href="https://nam.md/blog/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Dongwoo Nam">
+  <meta property="og:title" content="블로그 · Dongwoo Nam">
+  <meta property="og:description" content="Dongwoo Nam&#x27;s Korean-language blog posts on medical school, the national licensing exam, internship, residency and board certification.">
+  <meta property="og:url" content="https://nam.md/blog/">
+  <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <link href="/assets/img/favicon.png" rel="icon">
+  <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
+  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/site.css?v=10" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <script src="/assets/js/main.js?v=4" defer></script>
+</head>
+
+<body>
+
+  <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Open navigation" aria-controls="header" aria-expanded="false"></button>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
+        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-degrees">MD, MS, PhD</p>
+        <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
+          <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a href="https://orcid.org/0000-0002-2350-6077" class="orcid" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+            <span aria-hidden="true">iD</span>
+          </a>
+          <a href="https://scholar.google.com/citations?user=zh9jBmIAAAAJ&amp;hl=en" class="google-scholar" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+            <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.webofscience.com/wos/author/record/HHZ-2928-2022" class="web-of-science" target="_blank" rel="noopener noreferrer" title="Web of Science Researcher Search" aria-label="Web of Science Researcher Search">
+            <i class="bi bi-globe" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.ncbi.nlm.nih.gov/myncbi/1zuE1om1RkxI9f/bibliography/public/" class="ncbi-my-bibliography" target="_blank" rel="noopener noreferrer" title="NCBI My Bibliography" aria-label="NCBI My Bibliography">
+            <i class="bi bi-journal-medical" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/ndongwoo" class="github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="mt-3 text-center">
+          <a href="https://www.credly.com/badges/9ed3c864-4988-49d6-bc0d-d1b5c553327b/public_url" target="_blank" rel="noopener noreferrer"><img src="/assets/img/credly-badge-100.png" class="img-fluid" alt="Credly badge: Verified International Academic Qualifications" width="50" height="50" loading="lazy" style="width:50px;"></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar" aria-label="Sections">
+        <ul>
+          <li><a href="/#hero" class="nav-link"><i class="bi bi-house" aria-hidden="true"></i> <span>Home</span></a></li>
+          <li><a href="/#about" class="nav-link"><i class="bi bi-person" aria-hidden="true"></i> <span>About</span></a></li>
+          <li><a href="/#research" class="nav-link"><i class="bi bi-diagram-3" aria-hidden="true"></i> <span>Research &amp; Software</span></a></li>
+          <li><a href="/#timeline" class="nav-link"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>CV Timeline</span></a></li>
+          <li><a href="/#contact" class="nav-link"><i class="bi bi-envelope" aria-hidden="true"></i> <span>Contact</span></a></li>
+          <li><a href="/blog/" class="nav-link active" aria-current="page"><i class="bi bi-journal-richtext" aria-hidden="true"></i> <span lang="ko">블로그</span></a></li>
+        </ul>
+      </nav></div>
+  </header>
+
+  <main id="main" class="blog-main">
+    <div class="blog-index">
+      <nav class="blog-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / 블로그</nav>
+      <header class="blog-head">
+        <h1>블로그</h1>
+        <p class="blog-intro">각 글에서 관련된 <a href="/#timeline">CV</a> 항목으로 이동할 수 있다.</p>
+      </header>
+      <section class="blog-year"><h2>2018 <span>1</span></h2><ul class="blog-list"><li><a href="/blog/2018-02-02-orl-board-certification/"><time datetime="2018-02-02">02.02</time><span class="blog-list-title">이비인후과 전문의입니다</span></a><span class="blog-list-cv"><a href="/?entry=lic-board-orl#timeline" lang="en">Board Certification in Otorhinolaryngology-Head and Neck Surgery</a><a href="/?entry=exp-residency#timeline" lang="en">Otorhinolaryngology Resident</a></span></li></ul></section>
+      <section class="blog-year"><h2>2014 <span>1</span></h2><ul class="blog-list"><li><a href="/blog/2014-10-10-in-training-exam/"><time datetime="2014-10-10">10.10</time><span class="blog-list-title">2014년도 전공의 자율평가고사 (인트레이닝) 후기</span></a><span class="blog-list-cv"><a href="/?entry=award-rite-2014#timeline" lang="en">1st Place, Resident In-Training Examination</a></span></li></ul></section>
+      <section class="blog-year"><h2>2013 <span>9</span></h2><ul class="blog-list"><li><a href="/blog/2013-12-15-orl-residency-match/"><time datetime="2013-12-15">12.15</time><span class="blog-list-title">이비인후과 0년차입니다</span></a><span class="blog-list-cv"><a href="/?entry=exp-residency#timeline" lang="en">Otorhinolaryngology Resident</a></span></li><li><a href="/blog/2013-08-05-platelet-donation/"><time datetime="2013-08-05">08.05</time><span class="blog-list-title">혈소판 헌혈을 했다</span></a><span class="blog-list-cv"><a href="/?entry=award-redcross-silver#timeline" lang="en">Red Cross Blood Donation Merit Medal (Silver)</a><a href="/?entry=out-2012-laos#timeline" lang="en">International Medical Outreach, Laos</a></span></li><li><a href="/blog/2013-08-03-ncc-gynecologic-oncology-internship/"><time datetime="2013-08-03">08.03</time><span class="blog-list-title">암센터 자궁외과 인턴 후기</span></a><span class="blog-list-cv"><a href="/?entry=exp-internship#timeline" lang="en">Rotating Internship</a></span></li><li><a href="/blog/2013-06-27-ncc-hbp-surgery-internship/"><time datetime="2013-06-27">06.27</time><span class="blog-list-title">암센터 간담췌암외과 인턴 후기</span></a><span class="blog-list-cv"><a href="/?entry=exp-internship#timeline" lang="en">Rotating Internship</a></span></li><li><a href="/blog/2013-04-21-intern-procedures/"><time datetime="2013-04-21">04.21</time><span class="blog-list-title">3월 인턴, 4월 인턴, 그리고 술기</span></a><span class="blog-list-cv"><a href="/?entry=exp-internship#timeline" lang="en">Rotating Internship</a></span></li><li><a href="/blog/2013-03-20-medical-license/"><time datetime="2013-03-20">03.20</time><span class="blog-list-title">의사 면허를 받기까지</span></a><span class="blog-list-cv"><a href="/?entry=lic-medical#timeline" lang="en">Medical License</a></span></li><li><a href="/blog/2013-02-11-kmle-written-exam/"><time datetime="2013-02-11">02.11</time><span class="blog-list-title">의사고시 필기시험 후기</span></a><span class="blog-list-cv"><a href="/?entry=lic-medical#timeline" lang="en">Medical License</a></span></li><li><a href="/blog/2013-02-10-kmle-clinical-skills-exam/"><time datetime="2013-02-10">02.10</time><span class="blog-list-title">의사고시 실기시험 후기</span></a><span class="blog-list-cv"><a href="/?entry=lic-medical#timeline" lang="en">Medical License</a></span></li><li><a href="/blog/2013-01-23-kmle-results/"><time datetime="2013-01-23">01.23</time><span class="blog-list-title">의사국가시험 합격 발표날</span></a><span class="blog-list-cv"><a href="/?entry=lic-medical#timeline" lang="en">Medical License</a></span></li></ul></section>
+      <section class="blog-year"><h2>2012 <span>4</span></h2><ul class="blog-list"><li><a href="/blog/2012-08-30-engineer-ip-practical-exam/"><time datetime="2012-08-30">08.30</time><span class="blog-list-title">정보처리기사 실기시험 준비, 응시, 합격 후기</span></a><span class="blog-list-cv"><a href="/?entry=lic-engineer-ip#timeline" lang="en">Engineer Information Processing</a></span></li><li><a href="/blog/2012-07-28-laos-medical-outreach/"><time datetime="2012-07-28">07.28</time><span class="blog-list-title">라오스 씨엥쾅 무료진료 – 2012년 여름 의료봉사</span></a><span class="blog-list-cv"><a href="/?entry=out-2012-laos#timeline" lang="en">International Medical Outreach, Laos</a></span></li><li><a href="/blog/2012-05-20-engineer-ip-written-exam/"><time datetime="2012-05-20">05.20</time><span class="blog-list-title">정보처리기사 필기시험 준비, 응시 후기</span></a><span class="blog-list-cv"><a href="/?entry=lic-engineer-ip#timeline" lang="en">Engineer Information Processing</a></span></li><li><a href="/blog/2012-04-27-engineer-ip-application/"><time datetime="2012-04-27">04.27</time><span class="blog-list-title">정보처리기사 원서접수</span></a><span class="blog-list-cv"><a href="/?entry=lic-engineer-ip#timeline" lang="en">Engineer Information Processing</a></span></li></ul></section>
+      <section class="blog-year"><h2>2011 <span>1</span></h2><ul class="blog-list"><li><a href="/blog/2011-07-28-philippines-medical-outreach/"><time datetime="2011-07-28">07.28</time><span class="blog-list-title">필리핀 따가이따이 의료봉사 – 2011년 여름</span></a><span class="blog-list-cv"><a href="/?entry=out-2011-philippines#timeline" lang="en">International Medical Outreach, Tagaytay, Philippines</a></span></li></ul></section>
+      <section class="blog-year"><h2>2009 <span>1</span></h2><ul class="blog-list"><li><a href="/blog/2009-07-28-cambodia-medical-outreach/"><time datetime="2009-07-28">07.28</time><span class="blog-list-title">캄보디아 의료봉사를 마치며</span></a><span class="blog-list-cv"><a href="/?entry=out-2009-cambodia#timeline" lang="en">International Medical Outreach, Cambodia</a></span></li></ul></section>
+      <section class="blog-year"><h2>2007 <span>1</span></h2><ul class="blog-list"><li><a href="/blog/2007-07-28-bangladesh-medical-outreach/"><time datetime="2007-07-28">07.28</time><span class="blog-list-title">반딧불 – 2007년 여름, 방글라데시 의료봉사</span></a><span class="blog-list-cv"><a href="/?entry=out-2007-bangladesh#timeline" lang="en">International Medical Outreach, Bangladesh</a></span></li></ul></section>
+    </div>
+  </main><footer id="footer">
+    <div class="container">
+      <div class="copyright">
+        © 2026 <strong><span>Dongwoo Nam</span></strong>. All rights reserved.
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
