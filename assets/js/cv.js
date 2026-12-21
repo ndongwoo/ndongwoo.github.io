@@ -1,8 +1,7 @@
 /**
  * Renders the CV from data/cv.json.
  *
- * - CV view:     elements with [data-cv="<type>"] receive entries of that type.
- *                Optional [data-cv-role="first,co-first"] narrows publications.
+ * - About:       [data-cv-summary], [data-count="…"] and the research cards' [data-cv-ref] links.
  * - Timeline:    type × topic matrix (#timeline-controls) + one-line event feed
  *                (#timeline-list). Selection lives in the URL, e.g.
  *                ?type=publication  ?tag=vestibular  ?cell=talk.genetics  ?featured=1  ?sel=none  ?view=date
@@ -31,10 +30,8 @@
     return day ? `${mon} ${parseInt(day, 10)}, ${y}` : `${mon} ${y}`;
   }
 
-  const YEAR_ONLY_IN_CV = new Set(["award", "license"]);
-
-  function fmtWhen(e, inCv) {
-    if (e.date) return inCv && YEAR_ONLY_IN_CV.has(e.type) ? e.date.slice(0, 4) : fmtDate(e.date);
+  function fmtWhen(e) {
+    if (e.date) return fmtDate(e.date);
     if (e.start) return `${fmtDate(e.start)} - ${e.end ? fmtDate(e.end) : "Present"}`;
     return "";
   }
@@ -70,80 +67,9 @@
     return `${boldName(p.authors)} ${esc(p.title)} <i>${esc(p.venue)}</i> ${esc(p.citation)}${doi}`;
   }
 
-  /* ---------- CV view ---------- */
-
-  // Entries sharing a `group` collapse into one CV item (e.g. an award won twice).
-  function groupEntries(entries) {
-    const out = [];
-    const seen = new Map();
-    for (const e of entries) {
-      if (e.group && seen.has(e.group)) { seen.get(e.group).push(e); continue; }
-      const bucket = [e];
-      if (e.group) seen.set(e.group, bucket);
-      out.push(bucket);
-    }
-    return out;
-  }
-
-  function cvItemHtml(bucket) {
-    const first = bucket[0];
-    if (bucket.length === 1) {
-      const e = first;
-      return `<div class="resume-item" id="cv-${esc(e.id)}">
-        <h4>${esc(e.title)}</h4>
-        ${e.subtitle ? `<h5>${esc(e.subtitle)}</h5>` : fmtWhen(e, true) ? `<h5>${esc(fmtWhen(e, true))}</h5>` : ""}
-        ${e.org ? `<p><em>${esc(e.org)}</em></p>` : ""}
-        ${bodyHtml(e)}${linksHtml(e)}
-      </div>`;
-    }
-    const sameOrg = bucket.every((e) => e.org === first.org);
-    const sameDesc = bucket.every((e) => e.description === first.description && !e.bullets);
-    if (first.type === "award" || first.date) {
-      // Point-in-time entries: "2017 & 2014"
-      const when = bucket.map((e) => fmtWhen(e, true)).join(" &amp; ");
-      const body = sameDesc
-        ? bodyHtml(first)
-        : `<ul>${bucket.map((e) => `<li><strong>${esc(fmtWhen(e, true))}:</strong> ${e.description || ""}</li>`).join("")}</ul>`;
-      return `<div class="resume-item"><h4>${esc(first.title)}</h4><h5>${when}</h5>${sameOrg && first.org ? `<p><em>${esc(first.org)}</em></p>` : ""}${body}</div>`;
-    }
-    // Ranged entries (e.g. two military postings): one heading, a dated block per entry.
-    return `<div class="resume-item"><h4>${esc(first.title)}</h4>${bucket
-      .map((e) => `<h5>${esc(fmtWhen(e))}</h5>${e.org ? `<p><em>${esc(e.org)}</em></p>` : ""}${bodyHtml(e)}${linksHtml(e)}`)
-      .join("")}</div>`;
-  }
+  /* ---------- About-section summary and counts ---------- */
 
   function renderCv() {
-    document.querySelectorAll("[data-cv]").forEach((el) => {
-      const type = el.dataset.cv;
-      const roles = el.dataset.cvRole ? el.dataset.cvRole.split(",") : null;
-      let list = DATA.entries.filter((e) => e.type === type && (!roles || roles.includes(e.role)));
-      if (el.dataset.cvSort === "date") list = [...list].sort(byDateDesc);
-
-      if (el.dataset.cvStyle === "citation") {
-        el.innerHTML = `<ol>${list.map((p) => `<li>${pubCitationHtml(p)}</li>`).join("")}</ol>`;
-      } else if (el.dataset.cvStyle === "line") {
-        el.innerHTML = list
-          .map((e) => `<p><strong>${esc(e.title)}</strong>${(() => { const p = [e.org, fmtWhen(e, true)].filter(Boolean).join(", "); return p ? ` (${esc(p)})` : ""; })()}${e.description ? ` — ${e.description}` : ""}</p>`)
-          .join("");
-      } else if (el.dataset.cvStyle === "reviewer-line") {
-        const total = list.reduce((n, e) => n + (e.manuscripts || 0), 0);
-        el.innerHTML = list.length ? `<div class="resume-item"><ul><li><strong>Invited peer reviewer</strong> for ${list
-          .sort((a, b) => (a.date < b.date ? -1 : 1))
-          .map((e) => `<em>${esc(e.journal || e.org)}</em> (since ${esc(fmtDate(e.date.slice(0, 7)))})`)
-          .join(", ")}; ${plural(total, "manuscript")} reviewed in total.</li></ul></div>` : "";
-      } else if (el.dataset.cvStyle === "bullets") {
-        el.innerHTML = `<div class="resume-item"><ul>${list
-          .map((e) => {
-            const when = fmtWhen(e) && e.dateLabel ? `${e.dateLabel.toLowerCase()} ${fmtWhen(e)}` : fmtWhen(e);
-            const paren = [e.org, when].filter(Boolean).join(e.dateLabel ? "; " : ", ");
-            return `<li><strong>${esc(e.title)}</strong>${paren ? ` (${esc(paren)})` : ""}${e.description ? ` ${e.description}` : ""}.</li>`;
-          })
-          .join("")}</ul></div>`;
-      } else {
-        el.innerHTML = groupEntries(list).map(cvItemHtml).join("");
-      }
-    });
-
     // Auto-computed counts, e.g. <span data-count="articles"></span>. Everything is derived from
     // cv.json: publications dated on or before profile.updated, split into journal articles and
     // letters ("kind": "letter"); the as-of month is the month of profile.updated.
@@ -194,7 +120,11 @@
    */
 
   const NONE = "_none";
-  const TODAY = new Date().toISOString().slice(0, 10);
+  // The visitor's local date (toISOString() would give the UTC date: yesterday in Korea before 9 am).
+  const TODAY = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
+  // A period has ended once its end date is past. An end given as "YYYY-MM" (or "YYYY") lasts the
+  // whole month (year), so it counts as ended only once that month (year) is over.
+  const hasEnded = (e) => !!e.end && (e.end.length < 10 ? e.end < TODAY.slice(0, e.end.length) : e.end <= TODAY);
   const QUICK = ["publication", "education", "experience"];
   const sel = new Set();
   let featuredOnly = false;
@@ -263,6 +193,25 @@
     history.replaceState(null, "", `${location.pathname}${s ? "?" + s : ""}#timeline`);
   }
 
+  // renderControls() replaces the controls' HTML, which would drop keyboard focus onto <body>.
+  // Remember the focused control by its data-* identity and focus its replacement afterwards.
+  const FOCUS_ATTRS = ["act", "row", "col", "cell", "view"];
+  const FOCUS_SWAP = { "all-on": "all-off", "all-off": "all-on" }; // the one just used becomes disabled
+
+  function focusKey(root) {
+    const el = document.activeElement;
+    if (!el || !root.contains(el) || !el.dataset.act) return null;
+    return FOCUS_ATTRS.filter((a) => el.dataset[a] !== undefined).map((a) => [a, el.dataset[a]]);
+  }
+
+  function restoreFocus(root, key) {
+    if (!key) return;
+    const find = (pairs) => root.querySelector(pairs.map(([a, v]) => `[data-${a}="${CSS.escape(v)}"]`).join(""));
+    let el = find(key);
+    if (el && el.disabled && FOCUS_SWAP[el.dataset.act]) el = find([["act", FOCUS_SWAP[el.dataset.act]]]);
+    if (el && !el.disabled) el.focus({ preventScroll: true });
+  }
+
   function renderControls() {
     const P = pool();
     const shown = P.filter(isShown);
@@ -297,7 +246,9 @@
     const allSt = stateOf(allCells());
 
     const events = shown.flatMap(eventsOf).length;
-    document.getElementById("timeline-controls").innerHTML = `${quick}
+    const controls = document.getElementById("timeline-controls");
+    const refocus = focusKey(controls);
+    controls.innerHTML = `${quick}
       <div class="tl-toolbar">
         <div class="tl-seg" role="group" aria-label="List order">
           <button type="button" class="${view === "date" ? "active" : ""}" data-act="view" data-view="date" aria-pressed="${view === "date"}"><i class="bi bi-calendar3"></i> By date</button>
@@ -312,6 +263,7 @@
         <tbody>${body}</tbody>
         <tfoot><tr><th scope="row" class="tl-total-h">Shown</th>${foot}<td class="tl-total tl-grand"><b>${shown.length}</b>/${P.length}</td></tr></tfoot>
       </table></div>`;
+    restoreFocus(controls, refocus);
     document.getElementById("timeline-summary").innerHTML =
       `Showing <b>${shown.length}</b> of ${P.length} entries${featuredOnly ? " (highlights)" : ""}${view === "date" ? ` as <b>${events}</b> dated events (start and end of a period are listed separately)` : " grouped by section"}. Entries with several topics are counted once in the totals.`;
   }
@@ -321,7 +273,7 @@
   function eventsOf(e) {
     if (!e.start) return [{ e, kind: "point", date: e.date || "" }];
     const ev = [{ e, kind: "start", date: e.start }];
-    if (e.end && e.end <= TODAY) ev.push({ e, kind: "end", date: e.end });
+    if (hasEnded(e)) ev.push({ e, kind: "end", date: e.end });
     return ev;
   }
 
@@ -346,7 +298,7 @@
     else sub = esc(e.org || "");
     const role = e.type === "publication" && e.role !== "co" ? `<span class="ev-badge">${e.role === "first" ? "1st author" : "Co-1st"}</span>` : "";
     const present = kind === "start" && !e.end ? `<span class="ev-badge ev-now">Present</span>` : "";
-    const upcoming = kind === "start" && e.end && e.end > TODAY ? `<span class="ev-badge">until ${esc(fmtDate(e.end))}</span>` : "";
+    const upcoming = kind === "start" && e.end && !hasEnded(e) ? `<span class="ev-badge">until ${esc(fmtDate(e.end))}</span>` : "";
 
     const detail = e.type === "publication"
       ? `<p>${pubCitationHtml(e)}</p>`
@@ -408,7 +360,8 @@
     setCells(cells, true);
     featuredOnly = false;
     updateTimeline();
-    document.getElementById("timeline-summary").scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("timeline-summary").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
   function onTimelineClick(ev) {

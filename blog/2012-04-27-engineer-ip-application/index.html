@@ -33,29 +33,31 @@
       });
       // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
       d.addEventListener("focusin", function (e) {
-        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+        if (isOpen() && !(e.target.closest && e.target.closest("#header, .mobile-nav-toggle"))) nav(false, false);
       });
     })(document);
   </script>
 
   <title>정보처리기사 원서접수 · Dongwoo Nam</title>
-  <meta content="" name="description">
+  <meta content="한국산업인력공단(http://www.hrdkorea.or.kr/)에서 시행하는 국가기술자격 중에 정보처리기사가 있다. 정보처리기사는 우수한 프로그램을 개발하여 업무의 효율성을 높이고, 궁극적으로 국가발전에 이바지하기 위해서 컴퓨터에 관한 전문적인 지식…" name="description">
   <meta content="Dongwoo Nam" name="author">
   <meta name="theme-color" content="#050d18">
   <link rel="canonical" href="https://nam.md/blog/2012-04-27-engineer-ip-application/">
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Dongwoo Nam">
   <meta property="og:title" content="정보처리기사 원서접수 · Dongwoo Nam">
-  <meta property="og:description" content="">
+  <meta property="og:description" content="한국산업인력공단(http://www.hrdkorea.or.kr/)에서 시행하는 국가기술자격 중에 정보처리기사가 있다. 정보처리기사는 우수한 프로그램을 개발하여 업무의 효율성을 높이고, 궁극적으로 국가발전에 이바지하기 위해서 컴퓨터에 관한 전문적인 지식…">
   <meta property="og:url" content="https://nam.md/blog/2012-04-27-engineer-ip-application/">
   <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="/assets/img/favicon.png" rel="icon">
   <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=2" rel="stylesheet">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
-  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/style.css?v=4" rel="stylesheet">
   <link href="/assets/css/site.css?v=10" rel="stylesheet">
-  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=4" rel="stylesheet">
   <script src="/assets/js/main.js?v=4" defer></script>
 </head>
 
@@ -68,7 +70,7 @@
 
       <div class="profile">
         <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
-        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-name text-light"><a href="/#hero">Dongwoo NAM</a></p>
         <p class="profile-degrees">MD, MS, PhD</p>
         <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
           <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">

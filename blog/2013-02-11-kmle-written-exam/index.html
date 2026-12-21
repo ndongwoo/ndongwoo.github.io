@@ -33,29 +33,31 @@
       });
       // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
       d.addEventListener("focusin", function (e) {
-        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+        if (isOpen() && !(e.target.closest && e.target.closest("#header, .mobile-nav-toggle"))) nav(false, false);
       });
     })(document);
   </script>
 
   <title>의사고시 필기시험 후기 · Dongwoo Nam</title>
-  <meta content="" name="description">
+  <meta content="의사고시 필기시험은 이틀동안 전국 여러 학교에서 나누어 동시에 시험을 치른다. 실기시험 기간이 시작될 즈음에 필기시험 접수가 시작되었다. 필기시험 접수 비용은 28만 6천원이었다. 실기시험이 끝나고 12월이 되어 필기시험 응시표를 출력할 수 있는 기간…" name="description">
   <meta content="Dongwoo Nam" name="author">
   <meta name="theme-color" content="#050d18">
   <link rel="canonical" href="https://nam.md/blog/2013-02-11-kmle-written-exam/">
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Dongwoo Nam">
   <meta property="og:title" content="의사고시 필기시험 후기 · Dongwoo Nam">
-  <meta property="og:description" content="">
+  <meta property="og:description" content="의사고시 필기시험은 이틀동안 전국 여러 학교에서 나누어 동시에 시험을 치른다. 실기시험 기간이 시작될 즈음에 필기시험 접수가 시작되었다. 필기시험 접수 비용은 28만 6천원이었다. 실기시험이 끝나고 12월이 되어 필기시험 응시표를 출력할 수 있는 기간…">
   <meta property="og:url" content="https://nam.md/blog/2013-02-11-kmle-written-exam/">
   <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="/assets/img/favicon.png" rel="icon">
   <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=2" rel="stylesheet">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
-  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/style.css?v=4" rel="stylesheet">
   <link href="/assets/css/site.css?v=10" rel="stylesheet">
-  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=4" rel="stylesheet">
   <script src="/assets/js/main.js?v=4" defer></script>
 </head>
 
@@ -68,7 +70,7 @@
 
       <div class="profile">
         <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
-        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-name text-light"><a href="/#hero">Dongwoo NAM</a></p>
         <p class="profile-degrees">MD, MS, PhD</p>
         <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
           <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">

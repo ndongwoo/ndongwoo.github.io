@@ -44,7 +44,7 @@
   min-width: 34px; height: 28px; border: 1px solid #d7e8f4; border-radius: 4px;
   background: #fff; color: #173b6c; font-weight: 600; cursor: pointer; font-size: 13px;
 }
-.tl-cell.on { background: #149ddd; border-color: #149ddd; color: #fff; }
+.tl-cell.on { background: var(--link-on-white); border-color: var(--link-on-white); color: #fff; }  /* white text 5.9:1; #149ddd was 3.0:1 */
 .tl-cell.zero { opacity: .4; }
 .tl-cell:hover { border-color: #149ddd; }
 td.tl-empty-cell { background: repeating-linear-gradient(45deg, transparent 0 4px, #f4f6f8 4px 5px); }
@@ -84,7 +84,7 @@ td.tl-empty-cell { background: repeating-linear-gradient(45deg, transparent 0 4p
   display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase;
   color: #173b6c; background: #e7f3fb; border-radius: 3px; padding: 0 5px; vertical-align: 1px;
 }
-.ev-now { background: #149ddd; color: #fff; }
+.ev-now { background: var(--link-on-white); color: #fff; }
 .tl-star { color: #f0ad4e; }
 
 /* end events are quieter one-liners */
@@ -100,7 +100,7 @@ td.tl-empty-cell { background: repeating-linear-gradient(45deg, transparent 0 4p
 .tl-org { color: #45505b; }
 .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tl-tag { border: 0; background: #eef6fb; color: #149ddd; border-radius: 4px; padding: 1px 8px; font-size: 12px; cursor: pointer; }
-.tl-tag:hover { background: #149ddd; color: #fff; }
+.tl-tag:hover { background: var(--link-on-white); color: #fff; }
 .tl-empty { color: #6c757d; font-style: italic; }
 
 /* Research topic cards act as filter links */

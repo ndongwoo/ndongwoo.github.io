@@ -33,7 +33,7 @@
       });
       // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
       d.addEventListener("focusin", function (e) {
-        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+        if (isOpen() && !(e.target.closest && e.target.closest("#header, .mobile-nav-toggle"))) nav(false, false);
       });
     })(document);
   </script>
@@ -107,14 +107,14 @@
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=2" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
-  <link href="assets/css/style.css?v=3" rel="stylesheet">
-  <link href="assets/css/cv.css?v=16" rel="stylesheet">
+  <link href="assets/css/style.css?v=4" rel="stylesheet">
+  <link href="assets/css/cv.css?v=17" rel="stylesheet">
   <link href="assets/css/site.css?v=10" rel="stylesheet">
 
   <script src="assets/js/main.js?v=4" defer></script>
-  <script src="assets/js/cv.js?v=18" defer></script>
+  <script src="assets/js/cv.js?v=19" defer></script>
 </head>
 
 <body>

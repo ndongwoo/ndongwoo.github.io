@@ -33,7 +33,7 @@
       });
       // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
       d.addEventListener("focusin", function (e) {
-        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+        if (isOpen() && !(e.target.closest && e.target.closest("#header, .mobile-nav-toggle"))) nav(false, false);
       });
     })(document);
   </script>
@@ -44,18 +44,20 @@
   <meta name="theme-color" content="#050d18">
   <link rel="canonical" href="https://nam.md/blog/2013-04-21-intern-procedures/">
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Dongwoo Nam">
   <meta property="og:title" content="3월 인턴, 4월 인턴, 그리고 술기 · Dongwoo Nam">
   <meta property="og:description" content="인턴 생활 두 달째에 접어들면서 느끼는 즐거움 중에는 술기에 관한 것들이 있다. 평생 처음 해 보는 술기를 글만 읽고 가서 성공할 때의 짜릿함이 있고, 예전에는 잘 하지 못했던 술기를 이제는 자신감 있게 성공해낼 때의 즐거움도 있다. 특히 혈관 술기는…">
   <meta property="og:url" content="https://nam.md/blog/2013-04-21-intern-procedures/">
   <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="/assets/img/favicon.png" rel="icon">
   <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=2" rel="stylesheet">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
-  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/style.css?v=4" rel="stylesheet">
   <link href="/assets/css/site.css?v=10" rel="stylesheet">
-  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=4" rel="stylesheet">
   <script src="/assets/js/main.js?v=4" defer></script>
 </head>
 
@@ -68,7 +70,7 @@
 
       <div class="profile">
         <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
-        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-name text-light"><a href="/#hero">Dongwoo NAM</a></p>
         <p class="profile-degrees">MD, MS, PhD</p>
         <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
           <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">

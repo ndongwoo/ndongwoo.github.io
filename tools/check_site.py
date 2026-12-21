@@ -33,7 +33,6 @@ class Cards(HTMLParser):
         self.cards = []          # dicts: id, group, title, hrefs
         self.card = None
         self.in_h4 = False
-        self.depth = 0           # <article> nesting depth while inside a card
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -88,11 +87,14 @@ def main():
             url = link["url"]
             if ("github.com" in url or "zenodo" in url) and url not in c["hrefs"]:
                 problems.append(f'card "{c["id"]}": link {url} from cv.json missing')
+        # Every doi.org link on a card must be the entry's doi or one of its links (projects keep
+        # their Zenodo DOIs in links[] and have no doi field, so they are checked too).
+        known = {l["url"] for l in e.get("links", [])}
+        if e.get("doi"):
+            known.add(f'https://doi.org/{e["doi"]}')
         for h in c["hrefs"]:
-            if "doi.org/" in h and e.get("doi") and h != f'https://doi.org/{e["doi"]}':
-                known = {l["url"] for l in e.get("links", [])}
-                if h not in known:
-                    problems.append(f'card "{c["id"]}": link {h} not recorded in cv.json')
+            if "doi.org/" in h and h not in known:
+                problems.append(f'card "{c["id"]}": link {h} not recorded in cv.json')
     for e in cv["entries"]:
         if e.get("portfolio") and e["id"] not in seen:
             problems.append(f'cv.json "{e["id"]}": portfolio "{e["portfolio"]}" but no card in #research')

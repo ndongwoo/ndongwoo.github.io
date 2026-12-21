@@ -33,29 +33,31 @@
       });
       // Close when keyboard focus leaves the open sidebar (e.g. tabbing past its last link).
       d.addEventListener("focusin", function (e) {
-        if (isOpen() && !e.target.closest("#header, .mobile-nav-toggle")) nav(false, false);
+        if (isOpen() && !(e.target.closest && e.target.closest("#header, .mobile-nav-toggle"))) nav(false, false);
       });
     })(document);
   </script>
 
   <title>이비인후과 전문의입니다 · Dongwoo Nam</title>
-  <meta content="" name="description">
+  <meta content="원서 접수에 6개월 이내에 촬영한 여권용 사진이 필요하다 하여 근처 사진관을 방문하여 사진을 촬영하고, 사진 파일도 받았다. 이비인후과학회 홈페이지 (http://www.korl.or.kr/) 에 2018년 제61차 전문의자격시험 시행 안내라는 글이 …" name="description">
   <meta content="Dongwoo Nam" name="author">
   <meta name="theme-color" content="#050d18">
   <link rel="canonical" href="https://nam.md/blog/2018-02-02-orl-board-certification/">
   <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Dongwoo Nam">
   <meta property="og:title" content="이비인후과 전문의입니다 · Dongwoo Nam">
-  <meta property="og:description" content="">
+  <meta property="og:description" content="원서 접수에 6개월 이내에 촬영한 여권용 사진이 필요하다 하여 근처 사진관을 방문하여 사진을 촬영하고, 사진 파일도 받았다. 이비인후과학회 홈페이지 (http://www.korl.or.kr/) 에 2018년 제61차 전문의자격시험 시행 안내라는 글이 …">
   <meta property="og:url" content="https://nam.md/blog/2018-02-02-orl-board-certification/">
   <meta property="og:image" content="https://nam.md/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="/assets/img/favicon.png" rel="icon">
   <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=2" rel="stylesheet">
   <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2" rel="stylesheet">
-  <link href="/assets/css/style.css?v=3" rel="stylesheet">
+  <link href="/assets/css/style.css?v=4" rel="stylesheet">
   <link href="/assets/css/site.css?v=10" rel="stylesheet">
-  <link href="/assets/css/blog.css?v=2" rel="stylesheet">
+  <link href="/assets/css/blog.css?v=4" rel="stylesheet">
   <script src="/assets/js/main.js?v=4" defer></script>
 </head>
 
@@ -68,7 +70,7 @@
 
       <div class="profile">
         <img src="/assets/img/profile-img-240.jpg" alt="Portrait of Dongwoo Nam" class="img-fluid rounded-circle" width="120" height="120">
-        <p class="profile-name text-light"><a href="/#hero" class="scrollto">Dongwoo NAM</a></p>
+        <p class="profile-name text-light"><a href="/#hero">Dongwoo NAM</a></p>
         <p class="profile-degrees">MD, MS, PhD</p>
         <div class="social-links mt-3 text-center" aria-label="Academic and professional profiles">
           <a href="https://www.linkedin.com/in/dongwoo-nam/" class="linkedin" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
@@ -119,11 +121,11 @@
 <p>원서 접수에 6개월 이내에 촬영한 여권용 사진이 필요하다 하여 근처 사진관을 방문하여 사진을 촬영하고, 사진 파일도 받았다.</p>
 <h4>10월 12일</h4>
 <p>이비인후과학회 홈페이지 (<a href="http://www.korl.or.kr/" target="_blank" rel="noopener noreferrer">http://www.korl.or.kr/</a>) 에 2018년 제61차 전문의자격시험 시행 안내라는 글이 올라왔다.</p>
-<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/notice.png" alt="" loading="lazy"></figure>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/notice.png" alt="" width="723" height="667" style="--ar: 1.0840" loading="lazy"></figure>
 <p>요약하면 다음과 같은 순서로 진행하게 된다는 것이었다.</p>
 <ol><li>전문의자격시험 홈페이지에 응시자 정보 입력</li><li>원서 구매</li><li>원서 및 서류 제출</li><li>1차 시험</li><li>2차 시험</li></ol>
 <p><a href="http://exam.kams.or.kr" target="_blank" rel="noopener noreferrer">전문의자격시험 홈페이지</a>에 접속하여 회원가입을 하고  내 정보를 입력하고 사진, 의사 면허증, 수련과정 이수(예정)증명서를 업로드했다.</p>
-<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/2.png" alt="" loading="lazy"></figure>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/2.png" alt="" width="762" height="398" style="--ar: 1.9146" loading="lazy"></figure>
 <p>그런 뒤 원서비 (20만원) 을 결제했다.</p>
 <p>이비인후과 원서 접수시에 필요한 서류는 원서와 전공의 기록부였다.<br>
 원서 작성에는 어려움이 없었으나, 전공의 기록부에 채워야 할 내용이 많았다.<br>
@@ -144,8 +146,8 @@
 버스에서 내리니 의사협회에서 핫팩, 생수, 초콜릿바 등이 담긴 종이백을 나누어 주면서 응원해 주었다.</p>
 <p>고사장까지 찾아온 부모님께서 응원해주고 가셨다.<br>
 내가 시험 치를 128 고사장은 에스라관 2층이었고, 이비인후과와 정형외과가 모여 시험을 치게 되었다.</p>
-<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/kakaotalk_20180131_100031955.jpg" alt="" loading="lazy"></figure>
-<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/kakaotalk_20180131_100031328.jpg" alt="" loading="lazy"></figure>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/kakaotalk_20180131_100031955.jpg" alt="" width="960" height="540" style="--ar: 1.7778" loading="lazy"></figure>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/kakaotalk_20180131_100031328.jpg" alt="" width="540" height="960" style="--ar: 0.5625" loading="lazy"></figure>
 <p>8시 반까지 입실을 완료한 후, 9시에 시험이 시작되었다.<br>
 이전에 1교시 105문제, 2교시 35문제 (R형 20문제) 으로 공지되었던 것과 달리, 실제로는 1교시 100문제, 2교시 40문제였다.<br>
 대부분의 문제가 최근 기출문제와 유사하게 출제되었으나, 일부 문제는 오래된 기출문제나 인트레이닝 문제에서 출제되었다.<br>
@@ -193,7 +195,7 @@
 오후 4시가 되어 모든 사람들의 시험이 끝난 뒤 귀가했다.</p>
 <h4>2월 2일</h4>
 <p>1차 때와 마찬가지로 오후 2시에 홈페이지를 통해 합격자 발표가 나왔다.</p>
-<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/pass-list.png" alt="" loading="lazy"></figure>
+<figure class="blog-figure"><img src="/assets/img/blog/2018-02-02-orl-board-certification/pass-list.png" alt="" width="734" height="257" style="--ar: 2.8560" loading="lazy"></figure>
 <p>내 이름도 합격자 명단에 포함되어 있었다.</p>
 <p>지난 11년 (예과 2년, 본과 4년, 인턴 1년, 레지던트 4년) 간의 노력이 결실을 맺었다.<br>
 훌륭한 이비인후과 전문의가 되겠다.</p>

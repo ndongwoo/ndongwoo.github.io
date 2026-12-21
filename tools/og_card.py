@@ -16,7 +16,6 @@ import hero_art  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/img/og-card.jpg"
-PNG = pathlib.Path(tempfile.gettempdir()) / "og-card.png"
 CSS = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
 
 CARD = """<!doctype html><meta charset="utf-8"><style>
@@ -51,14 +50,17 @@ def browser():
 
 
 def main():
+    from PIL import Image  # pip install pillow
+    # Everything temporary, the screenshot included, lives in this directory and is removed with it.
     with tempfile.TemporaryDirectory() as tmp:
         page = pathlib.Path(tmp) / "og.html"
+        png = pathlib.Path(tmp) / "og-card.png"
         page.write_text(CARD.format(css=CSS, svg=hero_art.svg()), encoding="utf-8")
         subprocess.run([browser(), "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp}/p",
-                        "--window-size=1200,630", "--force-device-scale-factor=1", f"--screenshot={PNG}", page.as_uri()],
+                        "--window-size=1200,630", "--force-device-scale-factor=1", f"--screenshot={png}", page.as_uri()],
                        check=True, capture_output=True)
-    from PIL import Image  # pip install pillow
-    Image.open(PNG).convert("RGB").save(OUT, quality=86, optimize=True, progressive=True)
+        with Image.open(png) as im:
+            im.convert("RGB").save(OUT, quality=86, optimize=True, progressive=True)
     print(f"{OUT} ({OUT.stat().st_size} B)")
 
 

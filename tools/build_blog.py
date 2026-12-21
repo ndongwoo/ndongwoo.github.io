@@ -38,13 +38,16 @@ OUT = ROOT / "blog"
 DATA_OUT = ROOT / "data" / "blog.json"
 SITE = "https://nam.md"
 
+# Shared assets take their ?v= cache-busting query from index.html (see chrome()), so bumping it
+# there is enough; blog.css is used only here, so its version lives here.
 CSS = [
-    "/assets/vendor/bootstrap/css/bootstrap.subset.min.css?v=1",
-    "/assets/vendor/bootstrap-icons/bootstrap-icons.subset.css?v=2",
-    "/assets/css/style.css?v=3",
-    "/assets/css/site.css?v=10",
-    "/assets/css/blog.css?v=2",
+    "assets/vendor/bootstrap/css/bootstrap.subset.min.css",
+    "assets/vendor/bootstrap-icons/bootstrap-icons.subset.css",
+    "assets/css/style.css",
+    "assets/css/site.css",
+    "/assets/css/blog.css?v=4",
 ]
+JS = "assets/js/main.js"
 FORBIDDEN = [r"mycafe24\.com", r"nam\.or\.kr/wp", r"wp-content/uploads"]
 ESCAPABLE = "*[]()\\_#!"
 
@@ -65,7 +68,7 @@ def parse_source(path: Path) -> dict:
         raise BuildError(f"{path.name}: missing front matter")
     meta = {}
     for line in m.group(1).splitlines():
-        line = re.sub(r"\s+#.*$", "", line)
+        line = re.sub(r"\s{2,}#\s.*$", "", line)  # trailing "  # comment"; a title may hold "#"
         if not line.strip():
             continue
         k, _, v = line.partition(":")
@@ -105,9 +108,33 @@ def inline(s: str) -> str:
 
 def link(text: str, url: str) -> str:
     url = html.unescape(url)
+    if not re.match(r"(https?://|/|#|mailto:)", url):
+        raise BuildError(f"link to {url!r}: only http(s)://, /, # and mailto: links are allowed")
     ext = re.match(r"https?://", url) is not None
     attrs = ' target="_blank" rel="noopener noreferrer"' if ext else ""
     return f'<a href="{esc(url)}"{attrs}>{text}</a>'
+
+
+def image_size(path: Path) -> tuple[int, int] | None:
+    """(width, height) of a PNG or baseline/progressive JPEG, read from its header; None if unknown."""
+    b = path.read_bytes()
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+    if b[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(b):
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            marker = b[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            seg = int.from_bytes(b[i + 2:i + 4], "big")
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+            i += 2 + seg
+    return None
 
 
 IMG = re.compile(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)')
@@ -135,7 +162,12 @@ def render(md: str, images: list[str]) -> str:
         elif (m := IMG.fullmatch(block.strip())):
             alt, src, cap = m.group(1), m.group(2), m.group(3)
             images.append(src)
-            fig = f'<figure class="blog-figure"><img src="{esc(src)}" alt="{esc(alt or cap or "")}" loading="lazy">'
+            local = ROOT / src.lstrip("/")
+            size = image_size(local) if src.startswith("/") and local.is_file() else None
+            # width/height reserve the space (no layout shift); --ar lets blog.css cap the height at
+            # 70vh by narrowing the image instead of squashing it.
+            dims = f' width="{size[0]}" height="{size[1]}" style="--ar: {size[0] / size[1]:.4f}"' if size else ""
+            fig = f'<figure class="blog-figure"><img src="{esc(src)}" alt="{esc(alt or cap or "")}"{dims} loading="lazy">'
             out.append(fig + (f"<figcaption>{inline(cap)}</figcaption>" if cap else "") + "</figure>")
         else:
             if any(IMG.search(l) for l in lines):
@@ -155,13 +187,24 @@ def chrome() -> dict:
     footer = re.search(r"<footer id=\"footer\">.*?</footer>", src, re.S).group(0)
     # Make the sidebar work from /blog/…: absolute paths, no in-page scrolling, 블로그 is active.
     sidebar = sidebar.replace('href="#', 'href="/#').replace('src="assets/', 'src="/assets/')
-    sidebar = sidebar.replace(" scrollto", "").replace("nav-link active", "nav-link")
+    sidebar = re.sub(r'(class="[^"]*?)\s*\bscrollto\b', r"\1", sidebar).replace(' class=""', "")
+    sidebar = sidebar.replace("nav-link active", "nav-link")
     sidebar = sidebar.replace('href="/blog/" class="nav-link"', 'href="/blog/" class="nav-link active" aria-current="page"')
-    return {"head_script": head_script, "sidebar": sidebar, "footer": footer}
+    def versioned(asset: str) -> str:
+        if asset.startswith("/"):
+            return asset
+        m = re.search(re.escape(asset) + r"\?v=\d+", src)
+        if not m:
+            raise BuildError(f"index.html does not load {asset}?v=N")
+        return "/" + m.group(0)
+
+    return {"head_script": head_script, "sidebar": sidebar, "footer": footer,
+            "css": [versioned(a) for a in CSS], "js": versioned(JS)}
 
 
-def page(c: dict, *, lang: str, title: str, description: str, path: str, body: str) -> str:
-    css = "\n".join(f'  <link href="{h}" rel="stylesheet">' for h in CSS)
+def page(c: dict, *, lang: str, title: str, description: str, path: str, body: str, og_type: str = "article") -> str:
+    css = "\n".join(f'  <link href="{h}" rel="stylesheet">' for h in c["css"])
+    locale = {"ko": "ko_KR", "en": "en_US"}.get(lang, lang)
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="no-js">
 
@@ -174,16 +217,18 @@ def page(c: dict, *, lang: str, title: str, description: str, path: str, body: s
   <meta content="Dongwoo Nam" name="author">
   <meta name="theme-color" content="#050d18">
   <link rel="canonical" href="{SITE}{path}">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:locale" content="{locale}">
   <meta property="og:site_name" content="Dongwoo Nam">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{SITE}{path}">
   <meta property="og:image" content="{SITE}/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="/assets/img/favicon.png" rel="icon">
   <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 {css}
-  <script src="/assets/js/main.js?v=4" defer></script>
+  <script src="{c["js"]}" defer></script>
 </head>
 
 <body>
@@ -209,7 +254,8 @@ def ko_date(d: str) -> str:
 
 
 def excerpt(md: str, n: int = 140) -> str:
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)|<!--.*?-->|^#+ .*$", "", md, flags=re.S | re.M)
+    # DOTALL only for comments: with it on globally, "^#+ .*$" ate everything from the first heading on.
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)|(?s:<!--.*?-->)|^#+ [^\n]*$", "", md, flags=re.M)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"[*\\]", "", " ".join(text.split()))
     return text[:n] + ("…" if len(text) > n else "")
@@ -298,7 +344,7 @@ def build() -> dict[Path, str]:
     files[OUT / "index.html"] = page(
         c, lang="ko", title="블로그 · Dongwoo Nam",
         description="Dongwoo Nam's Korean-language blog posts on medical school, the national licensing exam, internship, residency and board certification.",
-        path="/blog/", body=index_body)
+        path="/blog/", body=index_body, og_type="website")
 
     data = {"posts": [{"slug": p["slug"], "title": p["title"], "date": p["date"], "lang": p["lang"],
                        "url": f'/blog/{p["slug"]}/', "cv": p["cv"]} for p in posts]}
